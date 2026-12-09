@@ -208,6 +208,15 @@ h1 { font: 600 clamp(36px, 7.2vw, 68px)/1.04 "Unbounded", system-ui, sans-serif;
 .pv-routes .halo { stroke: rgba(0, 0, 0, .6); stroke-width: 5.5 }
 .pv-routes .line { stroke-width: 2.4 }
 .pv-routes .start { fill: #fff; stroke: rgba(0, 0, 0, .7); stroke-width: 1.5 }
+/* Лучи от антенн к аппаратам: штрихи бегут к Земле (приём), у класса up — от Земли (только передача) */
+.pv-routes .beam { stroke-width: 2.2; stroke-dasharray: 7 6; opacity: .95; animation: beam 1.1s linear infinite; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .8)) }
+.pv-routes .beam.up { animation-direction: reverse }
+.pv-routes .beam.far { stroke-width: 1.4; opacity: .6 }
+.pv-routes .beam-t { fill: #fff; font: 600 12px "Golos Text", system-ui, sans-serif; paint-order: stroke; stroke: rgba(0, 0, 0, .75); stroke-width: 3px }
+.pv-routes .beam-t.far { fill: #b7c4d8; font-weight: 500; font-size: 11px }
+@keyframes beam { to { stroke-dashoffset: 13 } }
+@media (prefers-reduced-motion: reduce) { .pv-routes .beam { animation: none } }
+.pv-m.dsnpt { --mc: #4ade80 }
 .pv-tip { position: absolute; left: 0; top: 0; margin: 0; max-width: 260px; padding: 6px 10px; border-radius: 10px; background: rgba(7, 12, 20, .92); border: 1px solid rgba(255, 255, 255, .2); color: #fff; font-size: 12.5px; line-height: 1.35; pointer-events: none; z-index: 1 }
 .pv-tip[hidden], #pv-route[hidden] { display: none }
 .pv-m { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 0; border: 0; background: none; cursor: pointer; pointer-events: auto; font: 600 12.5px "Golos Text", system-ui, sans-serif; white-space: nowrap; color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .9); will-change: transform, opacity }
@@ -470,6 +479,27 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--mars); cursor:
 /* ---------- 6а. Аппараты ---------- */
 .fleet { display: grid; gap: 14px; align-items: start }
 @media (min-width: 900px) { .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+/* «Земля на связи»: кто сейчас разговаривает с антеннами NASA */
+.dsn { display: grid; gap: 12px; margin-bottom: 18px; border-top: 4px solid var(--ok) }
+.dsn[hidden], .dsn-other[hidden], .bf-live[hidden] { display: none }
+.dsn-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between }
+.dsn-head h3 { display: flex; align-items: center; gap: 10px; font: 600 12px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; margin: 0 }
+.dsn-lede { font-size: 16px }
+.dsn-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px }
+.dsn-list:empty { display: none }
+.dsn-item { width: 100%; height: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--c, var(--line)); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .2s, translate .2s var(--ease) }
+.dsn-item[data-t="moon"] { --c: var(--moon) } .dsn-item[data-t="mars"] { --c: var(--mars) }
+.dsn-item:hover { translate: 0 -2px; border-color: var(--c) }
+.dsn-item b { font-size: 15px; line-height: 1.3 }
+.dsn-where { font-size: 12.5px; color: var(--mute) }
+.dsn-what { grid-column: 1 / -1; font-size: 14px; font-variant-numeric: tabular-nums }
+.dsn-via { grid-column: 1 / -1; font-size: 12.5px; color: var(--mute); font-variant-numeric: tabular-nums }
+.dsn-other { font-size: 14.5px; color: var(--mute) }
+.fl-live { grid-column: 1 / -1; justify-self: start; margin-top: 4px; display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--ok) }
+.fl-live i { width: 8px; height: 8px; border-radius: 50%; background: #2fb170; box-shadow: 0 0 0 0 rgba(47, 177, 112, .6); animation: livedot 1.8s infinite }
+@keyframes livedot { 70%, 100% { box-shadow: 0 0 0 7px rgba(47, 177, 112, 0) } }
+.fl-link { font-size: 14px; padding: 8px 12px; border-radius: 10px; background: var(--ok-bg); font-variant-numeric: tabular-nums }
+.bf-live { color: var(--ok); font-weight: 600 }
 .fl-card { border-top: 4px solid var(--c); display: grid; gap: 16px }
 .fl-head { display: flex; gap: 18px; align-items: center }
 .fl-head h3 { font: 600 12px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-bottom: 8px }

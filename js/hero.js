@@ -6,6 +6,7 @@
 import { Globe, facing, mul, rotY, norm, transpose, qFromMat, qToMat, qAxis, qSlerp } from './globe.js';
 import { earth, moon, mars, earthMars, moonPoint } from './astro.js';
 import { parseTLE, satellite } from './iss.js';
+import { STATIONS, state as dsn, onDSN, tagOf, otherName, linkText, lightText } from './dsn.js';
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -311,6 +312,27 @@ fetch('data/iss.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Pro
   if (viewer.body === 'earth') reloadBody();
 }).catch(() => {});
 
+// Комплексы Сети дальней космической связи NASA: метки на Земле и лучи к аппаратам (данные в js/dsn.js).
+const DSN_TEXT = {
+  gdscc: 'Комплекс антенн NASA в пустыне Мохаве. Вместе с Мадридом и Канберрой он образует Сеть дальней космической связи: станции стоят примерно через 120° долготы, поэтому при вращении Земли хотя бы одна из них всегда видит любой далёкий аппарат. Самая большая антенна здесь 70 метров в поперечнике.',
+  mdscc: 'Комплекс антенн NASA в Робледо-де-Чавела, в 60 км к западу от Мадрида. Одна из трёх станций Сети дальней космической связи: через неё идут команды и данные аппаратов у Луны, Марса и дальше.',
+  cdscc: 'Комплекс антенн NASA в Тидбинбилле под Канберрой, единственный в южном полушарии. Только отсюда можно передавать команды «Вояджеру-2», который ушёл далеко на юг от плоскости планет.',
+};
+const DSN_PLACES = Object.entries(STATIONS).map(([id, st]) => ({
+  dsn: id, lat: st.lat, lon: st.lon, name: st.name, title: `${st.name}: антенны дальней космической связи`, text: DSN_TEXT[id],
+}));
+// Что станция делает в эту минуту (только для настоящего времени: прошлое и будущее поток не показывает).
+function dsnNow(id) {
+  if (!clock.live) return 'Кто на связи, известно только для текущей минуты: вернитесь в «сейчас».';
+  if (!dsn.ok) return 'Данные о сеансах связи сейчас недоступны.';
+  const links = dsn.links.filter((l) => l.station === id);
+  if (!links.length) return 'В эту минуту антенны станции ни с кем не на связи.';
+  return 'Прямо сейчас: ' + links.map((l) => {
+    const own = tagOf(l.code), light = lightText(l.lightSec);
+    return `${l.name} ${linkText(l)} — ${own ? `${own.name} (${own.tag === 'mars' ? 'Марс' : 'Луна'})` : otherName(l.code)}` + (light ? `, сигнал идёт ${light}` : '');
+  }).join('; ') + '.';
+}
+
 // ---------- Маршруты марсоходов ----------
 // data/routes.json: точки, где марсоход останавливался, [долгота, широта, сол, пройдено км, высота м].
 // Маршрут рисуется поверх приближенного Марса и обрывается на выбранном в машине времени дне.
@@ -355,7 +377,7 @@ const loadRoutes = () => routesAsked || (routesAsked = true, fetch('data/routes.
 
 fetch('data/places.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
   for (const x of j.items || []) places[x.body]?.push(x);
-  places.earth.push(SUN_POINT, MOON_POINT);
+  places.earth.push(...DSN_PLACES, SUN_POINT, MOON_POINT);
   linkRoutes();
   if (viewer.body) reloadBody(); // окно уже открыто: дорисовываем подписи
 }).catch(() => { /* без списка мест окно работает, просто без подписей */ });
@@ -389,6 +411,7 @@ function placeNow(body, place, t) {
     const h = (12 + (((lon - sLon + 540) % 360) - 180) / 15 + 24) % 24;
     text += ` Местное солнечное время ${pad2(Math.floor(h))}:${pad2(Math.floor((h % 1) * 60))}.`;
   }
+  if (place.dsn) text = dsnNow(place.dsn) + ' ' + text;
   if (place.route && !at) text = `В этот момент марсохода здесь ещё нет: он сядет ${ruDay(new Date(place.route.landed))}. ` + text;
   if (at) {
     const climb = at[4] - place.route.pts[0][4];
@@ -399,7 +422,9 @@ function placeNow(body, place, t) {
 // Как повернуть планету, чтобы место оказалось в центре, севером вверх.
 function placeTarget(place, t) {
   const here = placeNow(viewer.body, place, t), [sLat, sLon] = BODIES[viewer.body].sub(t);
-  return qFromMat(mul(facing(here.lat, here.lon, [0, 0, 1]), transpose(facing(sLat, sLon, LIGHT_VIEW))));
+  // Станцию связи ставим не в центр, а ближе к краю диска: так лучи антенн видны сбоку, а не смотрят на зрителя.
+  const lat = place.dsn ? here.lat * 0.35 : here.lat, lon = place.dsn ? here.lon + 36 : here.lon;
+  return qFromMat(mul(facing(lat, lon, [0, 0, 1]), transpose(facing(sLat, sLon, LIGHT_VIEW))));
 }
 
 function showOverview() {
@@ -445,8 +470,8 @@ function selectPlace(index, info) {
   const moving = place.iss || place.sun || place.moonView;
   viewer.follow = moving ? performance.now() : 0;
   // К месту на поверхности заодно приближаемся; на подвижные точки и на виды из космоса смотрим издалека.
-  const zoom = info?.zoom || (moving ? 0 : 3);
-  if (moving && (info || place.moonView)) { if (g.zoom > 1.02) g.zoomBy(1 / g.zoom); }
+  const zoom = info?.zoom || (moving || place.dsn ? 0 : 3);
+  if ((moving && (info || place.moonView)) || place.dsn) { if (g.zoom > 1.02) g.zoomBy(1 / g.zoom); }
   else if (zoom && g.zoom < zoom) g.zoomBy(zoom / g.zoom);
   // На телефоне карточка места находится под планетой: прокручиваем ровно настолько, чтобы она стала видна.
   $('pv-place').scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -461,7 +486,7 @@ function buildMarks(name) {
   viewer.marks = list.map((place, i) => {
     const node = document.createElement('button');
     node.type = 'button'; node.tabIndex = -1;
-    node.className = 'pv-m' + (place.sun ? ' sunpt' : place.iss ? ' isspt' : place.moonView ? ' moonpt' : place.temp ? ' temp' : '') + (place === viewer.place ? ' on' : '');
+    node.className = 'pv-m' + (place.sun ? ' sunpt' : place.iss ? ' isspt' : place.moonView ? ' moonpt' : place.dsn ? ' dsnpt' : place.temp ? ' temp' : '') + (place === viewer.place ? ' on' : '');
     node.textContent = place.name;
     node.addEventListener('click', () => selectPlace(i));
     box.appendChild(node);
@@ -736,6 +761,72 @@ function drawRoutes(g, R, size, rad, t) {
     r.start.setAttribute('cx', r.sx[0].toFixed(1)); r.start.setAttribute('cy', r.sy[0].toFixed(1));
   }
 }
+// Лучи от антенн к аппаратам. Направление берём настоящее: поток NASA сообщает, куда повёрнута каждая антенна
+// (азимут и высота над горизонтом). Рисуем только для текущей минуты и только на Земле.
+const beams = { key: '', items: [], at: -1, list: [], want: '' };
+const BEAM_COLOR = { mars: '#ffb070', moon: '#cfe1ff', '': '#8fa3bd' };
+function drawBeams(g, R, size, rad) {
+  const svg = $('pv-routes');
+  if (!svg) return;
+  const on = viewer.body === 'earth' && clock.live && dsn.ok && $('pv-labels').checked;
+  // Набор лучей пересобираем, только когда пришли свежие данные (или лучи включили и выключили).
+  const stamp = on ? dsn.at : 0;
+  if (stamp !== beams.at) {
+    beams.at = stamp;
+    const links = on ? dsn.links.filter((l) => l.el > 3) : [];
+    // Сначала аппараты из нашего списка, затем остальные; одну антенну рисуем один раз.
+    const seen = new Set(), list = [];
+    for (const l of links.map((x) => ({ l: x, own: tagOf(x.code) })).sort((a, b) => !!b.own - !!a.own)) {
+      if (seen.has(l.l.station + l.l.name)) continue;
+      seen.add(l.l.station + l.l.name);
+      list.push(l);
+    }
+    beams.list = list;
+    beams.want = list.map(({ l, own }) => `${l.station}${l.name}${l.code}${l.az},${l.el}${own?.tag || ''}${l.up}${l.down}`).join('|');
+  }
+  const list = beams.list, key = beams.want;
+  if (key !== beams.key) {
+    beams.key = key;
+    beams.items.forEach((b) => { b.line.remove(); b.text.remove(); });
+    const NS = 'http://www.w3.org/2000/svg';
+    beams.items = list.map(({ l, own }) => {
+      const st = STATIONS[l.station], la = st.lat * RAD, lo = st.lon * RAD, az = l.az * RAD, el = l.el * RAD;
+      // Точка станции и направление антенны в системе планеты: «вверх», «на север» и «на восток» в этом месте.
+      const up = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+      const east = [-Math.sin(lo), Math.cos(lo), 0], north = [-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la)];
+      const dir = [0, 1, 2].map((i) => Math.cos(el) * (Math.sin(az) * east[i] + Math.cos(az) * north[i]) + Math.sin(el) * up[i]);
+      const line = document.createElementNS(NS, 'polyline'), text = document.createElementNS(NS, 'text');
+      const tag = own?.tag || '';
+      line.setAttribute('class', 'beam' + (l.up && !l.down ? ' up' : '') + (own ? '' : ' far'));
+      line.style.stroke = BEAM_COLOR[tag];
+      text.setAttribute('class', 'beam-t' + (own ? '' : ' far'));
+      text.textContent = own ? own.name : otherName(l.code).replace(/ \(.*\)$/, '');
+      svg.appendChild(line); svg.appendChild(text);
+      return { up, dir, line, text };
+    });
+  }
+  for (const b of beams.items) {
+    // Луч длиной в половину радиуса Земли. Часть за краем диска с обратной стороны не рисуем.
+    let str = '', tip = null;
+    for (let i = 0; i <= 14; i++) {
+      const k = (i / 14) * 0.5, p = [b.up[0] + b.dir[0] * k, b.up[1] + b.dir[1] * k, b.up[2] + b.dir[2] * k];
+      const x = R[0] * p[0] + R[1] * p[1] + R[2] * p[2], y = R[3] * p[0] + R[4] * p[1] + R[5] * p[2], z = R[6] * p[0] + R[7] * p[1] + R[8] * p[2];
+      if (z <= 0 && x * x + y * y < 1) continue;
+      tip = [size / 2 + x * rad, size / 2 - y * rad];
+      str += tip[0].toFixed(1) + ',' + tip[1].toFixed(1) + ' ';
+    }
+    const show = str.split(' ').length > 3;
+    b.line.style.display = b.text.style.display = show ? '' : 'none';
+    if (!show) continue;
+    b.line.setAttribute('points', str);
+    // Подпись у конца луча; слева от центра пишем её влево, чтобы не уезжала за край.
+    const left = tip[0] < size / 2;
+    b.text.setAttribute('text-anchor', left ? 'end' : 'start');
+    b.text.setAttribute('x', (tip[0] + (left ? -6 : 6)).toFixed(1)); b.text.setAttribute('y', (tip[1] - 6).toFixed(1));
+  }
+}
+onDSN(() => { viewer.lastFacts = 0; });
+
 // Подсказка у маршрута: какой это сол, какая дата и сколько к этому месту пройдено.
 function routeTip(e) {
   const tip = $('pv-tip'), stage = tip.parentElement;
@@ -833,6 +924,7 @@ function viewerFrame(ts) {
   detail(g, b, R, ts);
   scaleBar(g, b, size);
   drawRoutes(g, R, size, rad, now);
+  drawBeams(g, R, size, rad);
   g.canvas.parentElement.classList.toggle('zoomed', g.zoom > 1.12);
   for (const m of viewer.marks) {
     // У МКС и у точки под Луной положение всё время меняется; станция ещё и летит выше поверхности (lift > 1).

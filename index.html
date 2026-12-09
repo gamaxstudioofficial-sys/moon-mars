@@ -198,7 +198,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
   <div class="brief-grid">
     <a class="bf" href="#timeline" data-t="moon"><span class="bf-k">Дальше по плану</span><b id="bf-next">…</b><span class="bf-s" id="bf-next2">&nbsp;</span></a>
     <a class="bf" href="#launches" data-t="tech"><span class="bf-k">Ближайший запуск</span><b id="bf-launch">…</b><span class="bf-s" id="bf-launch2">&nbsp;</span></a>
-    <a class="bf" href="#fleet" data-t="mars"><span class="bf-k">Работают сейчас</span><b id="bf-fleet">…</b><span class="bf-s" id="bf-fleet2">&nbsp;</span></a>
+    <a class="bf" href="#fleet" data-t="mars"><span class="bf-k">Работают сейчас</span><b id="bf-fleet">…</b><span class="bf-s" id="bf-fleet2">&nbsp;</span><span class="bf-s bf-live" id="bf-live" hidden></span></a>
     <a class="bf" href="#news" data-t="earth"><span class="bf-k">Свежая новость</span><b id="bf-news">…</b><span class="bf-s" id="bf-news2">&nbsp;</span></a>
   </div>
 </section>
@@ -330,6 +330,16 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
     <h2>Кто работает там прямо сейчас</h2>
     <p class="lede" id="fleet-lede">Людей на Луне и Марсе пока нет, но работа идёт: на поверхности и на орбитах трудятся автоматические аппараты.</p>
   </header>
+  <aside class="card dsn" id="dsn" hidden aria-labelledby="dsn-h">
+    <div class="dsn-head">
+      <h3 id="dsn-h"><span class="pulse" aria-hidden="true"></span>Земля на связи</h3>
+      <button class="btn sm ghost" type="button" data-show="earth:Голдстоун">Антенны на шаре</button>
+    </div>
+    <p class="dsn-lede" id="dsn-lede"></p>
+    <ul class="dsn-list" id="dsn-list"></ul>
+    <p class="dsn-other" id="dsn-other" hidden></p>
+    <p class="note">Данные NASA о Сети дальней космической связи: три комплекса антенн в Калифорнии, Испании и Австралии. Обновляется каждые 10 секунд. Аппараты Китая и некоторых других стран работают через свои сети, поэтому здесь их нет.</p>
+  </aside>
   <div class="fleet" id="fleet-box"><div class="empty">Загружаю список аппаратов…</div></div>
   <p class="note" id="fleet-note"></p>
 </section>
@@ -555,7 +565,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
   <div class="foot-in">
     <p><b>Люди на Луне и Марсе.</b> Фото: NASA, JPL-Caltech, MSSS, USGS. Новости: заголовки и ссылки на оригинальные публикации NASA, ESA, SpaceNews, Spaceflight Now, Space.com и The Planetary Society.</p>
     <p>Изображения планет в карточках: Земля — снимок «Аполлона-17» (NASA), Луна — снимок экипажа Artemis II (NASA), Марс — мозаика Viking (NASA/JPL-Caltech/USGS).</p>
-    <p>Карты планет. Земля: NASA EOSDIS GIBS и Worldview (снимки спутника NOAA-20, Blue Marble, Black Marble). Луна: NASA SVS и LROC. Марс: NASA/JPL/USGS (мозаика Viking MDIM 2.1). Рельеф: лазерные высотомеры LOLA (Луна) и MOLA (Марс), архив NASA PDS. Подробные снимки при приближении: NASA GIBS (VIIRS, Blue Marble, Landsat), USGS Astrogeology (LROC WAC, JAXA/SELENE «Кагуя», Viking MDIM 2.1, THEMIS), мозаика CTX (NASA/JPL/MSSS, Caltech Murray Lab, Esri). Маршруты марсоходов: NASA/JPL-Caltech. Расписание запусков: The Space Devs, Launch Library 2. Орбита МКС: CelesTrak.</p>
+    <p>Карты планет. Земля: NASA EOSDIS GIBS и Worldview (снимки спутника NOAA-20, Blue Marble, Black Marble). Луна: NASA SVS и LROC. Марс: NASA/JPL/USGS (мозаика Viking MDIM 2.1). Рельеф: лазерные высотомеры LOLA (Луна) и MOLA (Марс), архив NASA PDS. Подробные снимки при приближении: NASA GIBS (VIIRS, Blue Marble, Landsat), USGS Astrogeology (LROC WAC, JAXA/SELENE «Кагуя», Viking MDIM 2.1, THEMIS), мозаика CTX (NASA/JPL/MSSS, Caltech Murray Lab, Esri). Маршруты марсоходов: NASA/JPL-Caltech. Сеансы связи с аппаратами: NASA DSN Now. Расписание запусков: The Space Devs, Launch Library 2. Орбита МКС: CelesTrak.</p>
     <p id="foot-upd">&nbsp;</p>
     <p>Положения планет рассчитываются приближённо: расстояние до Марса с точностью около 0,05%, до Луны в пределах 100 км.</p>
     <a class="btn sm ghost" href="#top">Наверх</a>
@@ -566,6 +576,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
 <noscript><p class="noscript">Для хроники, фото и новостей нужен JavaScript.</p></noscript>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/search.js"></script>
+<script type="module" src="js/dsn.js"></script>
 <script type="module" src="js/live.js"></script>
 <script type="module" src="js/daymap.js"></script>
 <script type="module" src="js/hero.js"></script>

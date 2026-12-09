@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-09",
-  "note": "Аппараты, которые сейчас работают на Луне, на Марсе и рядом с ними. Список правят вручную. Поля: tag (moon|mars), where (surface — на поверхности, orbit — на орбите, transit — в пути, ended — недавно завершил работу), name, kind, org, country, place (необязательно), since (дата прибытия; для transit — дата запуска), until (только для ended), arrival (только для transit), count (сколько аппаратов в записи, по умолчанию 1), status (ok — работает, limited — с ограничениями, unclear — состояние неизвестно), statusText (подпись на плашке), text, link ({title, url}), globe (необязательно: планета и название места из data/places.json через двоеточие, например «mars:Perseverance»; тогда у записи появляется кнопка «Показать на шаре»).",
+  "note": "Аппараты, которые сейчас работают на Луне, на Марсе и рядом с ними. Список правят вручную. Поля: tag (moon|mars), where (surface — на поверхности, orbit — на орбите, transit — в пути, ended — недавно завершил работу), name, kind, org, country, place (необязательно), since (дата прибытия; для transit — дата запуска), until (только для ended), arrival (только для transit), count (сколько аппаратов в записи, по умолчанию 1), status (ok — работает, limited — с ограничениями, unclear — состояние неизвестно), statusText (подпись на плашке), text, link ({title, url}), globe (необязательно: планета и название места из data/places.json через двоеточие, например «mars:Perseverance»; тогда у записи появляется кнопка «Показать на шаре»). dsn: коды аппарата в Сети дальней космической связи NASA (по ним сайт показывает, кто сейчас на связи); у аппаратов, которые работают через другие сети, поля нет.",
   "notes": {
     "moon": "Посадки, намеченные на 2026 год, перенесены на 2027-й: китайская Chang'e-7 и частные Blue Ghost Mission 2 и IM-3.",
     "mars": "За 2026 год у Марса стало на два аппарата меньше: MAVEN признан потерянным, Mars Odyssey завершил работу. Из пяти спутников, которые ретранслировали данные марсоходов, осталось три: MRO, Trace Gas Orbiter и Mars Express."
@@ -36,7 +36,10 @@
         "title": "NASA, 8 декабря 2026",
         "url": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/"
       },
-      "globe": "mars:Perseverance"
+      "globe": "mars:Perseverance",
+      "dsn": [
+        "M20"
+      ]
     },
     {
       "tag": "mars",
@@ -53,7 +56,10 @@
         "title": "NASA: миссия Curiosity",
         "url": "https://science.nasa.gov/mission/msl-curiosity/"
       },
-      "globe": "mars:Curiosity"
+      "globe": "mars:Curiosity",
+      "dsn": [
+        "MSL"
+      ]
     },
     {
       "tag": "mars",
@@ -68,7 +74,10 @@
       "link": {
         "title": "ESA: снимок Mars Express, ноябрь 2026",
         "url": "https://www.esa.int/articles/about-us/directorates/science/mars-express/in-the-shadow-of-volcanic-giants"
-      }
+      },
+      "dsn": [
+        "MEX"
+      ]
     },
     {
       "tag": "mars",
@@ -83,7 +92,11 @@
       "link": {
         "title": "NASA: миссия MRO",
         "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/"
-      }
+      },
+      "dsn": [
+        "MRO",
+        "MROS"
+      ]
     },
     {
       "tag": "mars",
@@ -98,7 +111,10 @@
       "link": {
         "title": "Wikipedia: Trace Gas Orbiter",
         "url": "https://en.wikipedia.org/wiki/Trace_Gas_Orbiter"
-      }
+      },
+      "dsn": [
+        "TGO"
+      ]
     },
     {
       "tag": "mars",
@@ -113,7 +129,10 @@
       "link": {
         "title": "The National: миссию продлили до 2028 года",
         "url": "https://www.thenationalnews.com/news/uae/2026/02/17/uae-extends-hope-probes-mars-mission-to-2028/"
-      }
+      },
+      "dsn": [
+        "EMM"
+      ]
     },
     {
       "tag": "mars",
@@ -145,7 +164,11 @@
       "link": {
         "title": "NASA: ESCAPADE на пути к Марсу",
         "url": "https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/"
-      }
+      },
+      "dsn": [
+        "ESCB",
+        "ESCG"
+      ]
     },
     {
       "tag": "mars",
@@ -161,7 +184,10 @@
       "link": {
         "title": "JAXA: миссия MMX",
         "url": "https://www.mmx.jaxa.jp/en/"
-      }
+      },
+      "dsn": [
+        "MMX"
+      ]
     },
     {
       "tag": "mars",
@@ -177,7 +203,11 @@
       "link": {
         "title": "NASA, 8 декабря 2026",
         "url": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/"
-      }
+      },
+      "dsn": [
+        "M01O",
+        "M01S"
+      ]
     },
     {
       "tag": "mars",
@@ -193,7 +223,10 @@
       "link": {
         "title": "NASA: миссия MAVEN",
         "url": "https://science.nasa.gov/mission/maven/"
-      }
+      },
+      "dsn": [
+        "MVN"
+      ]
     },
     {
       "tag": "moon",
@@ -243,7 +276,10 @@
       "link": {
         "title": "NASA: миссия LRO",
         "url": "https://science.nasa.gov/mission/lro/"
-      }
+      },
+      "dsn": [
+        "LRO"
+      ]
     },
     {
       "tag": "moon",
@@ -259,7 +295,11 @@
       "link": {
         "title": "NASA: THEMIS-ARTEMIS",
         "url": "https://science.nasa.gov/mission/themis-artemis/"
-      }
+      },
+      "dsn": [
+        "THB",
+        "THC"
+      ]
     },
     {
       "tag": "moon",
@@ -274,7 +314,11 @@
       "link": {
         "title": "ISRO: Chandrayaan-2",
         "url": "https://www.isro.gov.in/Chandrayaan2.html"
-      }
+      },
+      "dsn": [
+        "CH2",
+        "CH2O"
+      ]
     },
     {
       "tag": "moon",
@@ -289,7 +333,10 @@
       "link": {
         "title": "The Korea Herald: миссия продлена до 2027 года",
         "url": "https://www.koreaherald.com/article/10416318"
-      }
+      },
+      "dsn": [
+        "KPLO"
+      ]
     },
     {
       "tag": "moon",
@@ -305,7 +352,10 @@
       "link": {
         "title": "NASA: миссия CAPSTONE",
         "url": "https://www.nasa.gov/mission/capstone/"
-      }
+      },
+      "dsn": [
+        "CAPS"
+      ]
     },
     {
       "tag": "moon",

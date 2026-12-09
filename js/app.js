@@ -391,6 +391,7 @@ function craftRow(x) {
   const d = el('details', 'fl-row'), s = el('summary'), body = el('div');
   d.dataset.key = x.name;
   d.dataset.st = x.where === 'ended' ? 'ended' : x.status || 'ok';
+  if (x.dsn?.length && x.where !== 'ended') d.dataset.dsn = x.dsn.join(' '); // коды в сети связи NASA: по ним js/dsn.js отмечает, кто на связи
   s.appendChild(el('span', 'fl-name', x.name));
   const time = span(x.since, x.where === 'ended' ? x.until : null);
   const verb = x.where === 'transit' ? 'в пути'
@@ -467,6 +468,7 @@ function renderFleet(fleet) {
     note.appendChild(extLink(src.title, src.url));
   });
   note.appendChild(document.createTextNode('.'));
+  document.dispatchEvent(new CustomEvent('mm:fleet')); // список готов: можно расставлять отметки «на связи»
 }
 
 // ---------- Ближайшие запуски ----------
