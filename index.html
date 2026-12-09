@@ -50,7 +50,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
     <div class="scene" id="scene">
       <div class="orbs">
         <div class="orb earth" data-body="earth">
-          <div class="globe"><canvas tabindex="0" role="img" aria-label="Земля: объёмная модель. Потяните мышкой или нажимайте стрелки, чтобы повернуть"></canvas></div>
+          <div class="globe"><canvas tabindex="0" role="img" aria-label="Земля: объёмная модель. Потяните или нажимайте стрелки, чтобы повернуть; нажмите или клавиша Enter, чтобы рассмотреть вблизи"></canvas></div>
           <button class="cap" type="button" data-go="now" title="К разделу «Прямо сейчас»">
             <span class="name">Земля</span>
             <small class="live-num" id="h-earth">около 150 млн км</small>
@@ -58,7 +58,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
           </button>
         </div>
         <div class="orb moon" data-body="moon">
-          <div class="globe"><canvas tabindex="0" role="img" aria-label="Луна: объёмная модель. Потяните мышкой или нажимайте стрелки, чтобы повернуть"></canvas></div>
+          <div class="globe"><canvas tabindex="0" role="img" aria-label="Луна: объёмная модель. Потяните или нажимайте стрелки, чтобы повернуть; нажмите или клавиша Enter, чтобы рассмотреть вблизи"></canvas></div>
           <button class="cap" type="button" data-f="moon" title="Показать только Луну в хронике и галерее">
             <span class="name">Луна</span>
             <small class="live-num" id="h-moon">около 384 400 км</small>
@@ -66,7 +66,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
           </button>
         </div>
         <div class="orb mars" data-body="mars">
-          <div class="globe"><canvas tabindex="0" role="img" aria-label="Марс: объёмная модель. Потяните мышкой или нажимайте стрелки, чтобы повернуть"></canvas></div>
+          <div class="globe"><canvas tabindex="0" role="img" aria-label="Марс: объёмная модель. Потяните или нажимайте стрелки, чтобы повернуть; нажмите или клавиша Enter, чтобы рассмотреть вблизи"></canvas></div>
           <button class="cap" type="button" data-f="mars" title="Показать только Марс в хронике и галерее">
             <span class="name">Марс</span>
             <small class="live-num" id="h-mars">от 55 до 400 млн км</small>
@@ -83,7 +83,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
           <button class="btn sm ghost" type="button" id="g-open">Рассмотреть вблизи</button>
           <button class="btn sm ghost" type="button" id="g-time" title="Посмотреть на планеты в любой момент: например, в минуту посадки «Аполлона-11»">Машина времени</button>
         </div>
-        <p class="scene-hint" id="g-hint">Потяните любую планету, чтобы повернуть её.</p>
+        <p class="scene-hint" id="g-hint">Потяните планету, чтобы повернуть; нажмите, чтобы рассмотреть вблизи.</p>
       </div>
     </div>
   </div>

@@ -436,7 +436,7 @@ export class Globe {
     c.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       touches.set(e.pointerId, [e.clientX, e.clientY]);
-      c.setPointerCapture(e.pointerId);
+      try { c.setPointerCapture(e.pointerId); } catch { /* указатель уже отпущен: обойдёмся без захвата */ }
       this.zoomAnim = null;
       this.dragging = true; this.vel = [0, 0];
       if (touches.size === 2 && this.maxZoom > 1) { pinch = spread(); return; } // второй палец: начинается щипок

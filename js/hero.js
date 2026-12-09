@@ -145,7 +145,33 @@ document.querySelectorAll('.orb[data-body]').forEach((orb, i) => {
   g.phase = i * 2.1;                               // чтобы планеты покачивались вразнобой
   g.last = null;
   if (!reduceMotion) g.user = qAxis([0, 1, 0], -2.4 + i * 0.5); // при загрузке планеты «докручиваются» до своего положения
-  canvas.addEventListener('dblclick', () => openViewer(g.body));
+  // Нажатие на планету открывает её крупно. Отличаем нажатие от поворота: палец или мышь почти не сдвинулись
+  // и отпущены быстро. На телефоне двойного щелчка нет, поэтому раньше планету там было не увеличить.
+  const press = new Map(); // активные касания: номер → [x, y]
+  let tap = null, spread0 = 0;
+  const gap = () => { const [p, q] = [...press.values()]; return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+  canvas.addEventListener('pointerdown', (e) => {
+    press.set(e.pointerId, [e.clientX, e.clientY]);
+    tap = press.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now(), moved: false } : null;
+    spread0 = press.size === 2 ? gap() : 0;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!press.has(e.pointerId)) return;
+    press.set(e.pointerId, [e.clientX, e.clientY]);
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap.moved = true;
+    // Два пальца разводят в стороны: тоже открываем планету крупно, там её можно приближать дальше.
+    if (spread0 && press.size === 2 && gap() > spread0 * 1.25 + 12) { spread0 = 0; press.clear(); openViewer(g.body); }
+  });
+  const release = (e) => { press.delete(e.pointerId); if (e.type === 'pointercancel') tap = null; };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  // Окно открываем по событию click, а не по отпусканию: иначе тот же щелчок попал бы уже в окно и закрыл его.
+  canvas.addEventListener('click', () => {
+    const ok = tap && !tap.moved && performance.now() - tap.t < 600;
+    tap = null;
+    if (ok) openViewer(g.body);
+  });
+  canvas.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); openViewer(g.body); } });
   globes.push(g);
 });
 
@@ -161,7 +187,7 @@ if (!globes.length) {
     $('g-live').setAttribute('aria-pressed', String(mode === 'live'));
     $('g-spin').setAttribute('aria-pressed', String(mode === 'spin'));
     hint.textContent = (mode === 'live' ? 'Освещение как в эту минуту.' : 'Сутки пролетают за 100 секунд.')
-      + ' Планеты можно крутить мышкой.' + (daily.note ? ' Облака на Земле настоящие.' : '');
+      + ' Потяните планету, чтобы повернуть; нажмите, чтобы рассмотреть вблизи.' + (daily.note ? ' Облака на Земле настоящие.' : '');
   };
   const setMode = (next) => {
     if (next === mode) return;
@@ -774,37 +800,39 @@ function drawBeams(g, R, size, rad) {
   if (stamp !== beams.at) {
     beams.at = stamp;
     const links = on ? dsn.links.filter((l) => l.el > 3) : [];
-    // Сначала аппараты из нашего списка, затем остальные; одну антенну рисуем один раз.
-    const seen = new Set(), list = [];
-    for (const l of links.map((x) => ({ l: x, own: tagOf(x.code) })).sort((a, b) => !!b.own - !!a.own)) {
-      if (seen.has(l.l.station + l.l.name)) continue;
-      seen.add(l.l.station + l.l.name);
-      list.push(l);
+    // Антенны одной станции, которые смотрят в одну сторону (например, на два аппарата у Марса), сливаем
+    // в один луч с общей подписью: иначе лучи и подписи легли бы точно друг на друга.
+    const groups = new Map();
+    for (const l of links) {
+      const own = tagOf(l.code), id = `${l.station}|${Math.round(l.az / 2)}|${Math.round(l.el / 2)}`;
+      const name = own ? own.name : otherName(l.code).replace(/ \(.*\)$/, '');
+      const grp = groups.get(id) || groups.set(id, { l, tag: '', own: [], other: [], rx: false }).get(id);
+      if (own) { if (!grp.own.includes(name)) grp.own.push(name); grp.tag ||= own.tag; } else if (!grp.other.includes(name)) grp.other.push(name);
+      grp.rx ||= l.down;
     }
-    beams.list = list;
-    beams.want = list.map(({ l, own }) => `${l.station}${l.name}${l.code}${l.az},${l.el}${own?.tag || ''}${l.up}${l.down}`).join('|');
+    beams.list = [...groups.values()].map((x) => ({ ...x, names: [...x.own, ...x.other] }));
+    beams.want = beams.list.map((x) => `${x.l.station}${x.l.az},${x.l.el}${x.tag}${x.rx}${x.names.join('+')}`).join('|');
   }
   const list = beams.list, key = beams.want;
   if (key !== beams.key) {
     beams.key = key;
     beams.items.forEach((b) => { b.line.remove(); b.text.remove(); });
     const NS = 'http://www.w3.org/2000/svg';
-    beams.items = list.map(({ l, own }) => {
+    beams.items = list.map(({ l, tag, own, names, rx }) => {
       const st = STATIONS[l.station], la = st.lat * RAD, lo = st.lon * RAD, az = l.az * RAD, el = l.el * RAD;
       // Точка станции и направление антенны в системе планеты: «вверх», «на север» и «на восток» в этом месте.
       const up = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
       const east = [-Math.sin(lo), Math.cos(lo), 0], north = [-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la)];
       const dir = [0, 1, 2].map((i) => Math.cos(el) * (Math.sin(az) * east[i] + Math.cos(az) * north[i]) + Math.sin(el) * up[i]);
       const line = document.createElementNS(NS, 'polyline'), text = document.createElementNS(NS, 'text');
-      const tag = own?.tag || '';
-      line.setAttribute('class', 'beam' + (l.up && !l.down ? ' up' : '') + (own ? '' : ' far'));
+      line.setAttribute('class', 'beam' + (rx ? '' : ' up') + (own.length ? '' : ' far'));
       line.style.stroke = BEAM_COLOR[tag];
-      text.setAttribute('class', 'beam-t' + (own ? '' : ' far'));
-      text.textContent = own ? own.name : otherName(l.code).replace(/ \(.*\)$/, '');
+      text.setAttribute('class', 'beam-t' + (own.length ? '' : ' far'));
       svg.appendChild(line); svg.appendChild(text);
-      return { up, dir, line, text };
+      return { up, dir, line, text, names, shown: '', w: 0, fit: 0 };
     });
   }
+  const placed = []; // прямоугольники уже поставленных подписей: следующие их обходят
   for (const b of beams.items) {
     // Луч длиной в половину радиуса Земли. Часть за краем диска с обратной стороны не рисуем.
     let str = '', tip = null;
@@ -812,17 +840,38 @@ function drawBeams(g, R, size, rad) {
       const k = (i / 14) * 0.5, p = [b.up[0] + b.dir[0] * k, b.up[1] + b.dir[1] * k, b.up[2] + b.dir[2] * k];
       const x = R[0] * p[0] + R[1] * p[1] + R[2] * p[2], y = R[3] * p[0] + R[4] * p[1] + R[5] * p[2], z = R[6] * p[0] + R[7] * p[1] + R[8] * p[2];
       if (z <= 0 && x * x + y * y < 1) continue;
-      tip = [size / 2 + x * rad, size / 2 - y * rad];
-      str += tip[0].toFixed(1) + ',' + tip[1].toFixed(1) + ' ';
+      const sx = size / 2 + x * rad, sy = size / 2 - y * rad;
+      str += sx.toFixed(1) + ',' + sy.toFixed(1) + ' ';
+      // Подпись ставим у самой дальней точки луча, которая ещё видна в окне.
+      if (sx > 10 && sx < size - 10 && sy > 18 && sy < size - 10) tip = [sx, sy];
     }
     const show = str.split(' ').length > 3;
-    b.line.style.display = b.text.style.display = show ? '' : 'none';
+    b.line.style.display = show ? '' : 'none';
+    b.text.style.display = show && tip ? '' : 'none';
     if (!show) continue;
     b.line.setAttribute('points', str);
-    // Подпись у конца луча; слева от центра пишем её влево, чтобы не уезжала за край.
-    const left = tip[0] < size / 2;
-    b.text.setAttribute('text-anchor', left ? 'end' : 'start');
-    b.text.setAttribute('x', (tip[0] + (left ? -6 : 6)).toFixed(1)); b.text.setAttribute('y', (tip[1] - 6).toFixed(1));
+    if (!tip) continue;
+    // Если все названия не помещаются по ширине окна, оставляем первое и число остальных.
+    if (b.fit !== size) {
+      b.fit = size;
+      let label = b.names.join(', ');
+      for (let keep = b.names.length; ; keep--) {
+        label = keep >= b.names.length ? b.names.join(', ') : `${b.names.slice(0, keep).join(', ')} и ещё ${b.names.length - keep}`;
+        b.text.textContent = label;
+        b.w = b.text.getComputedTextLength();
+        if (b.w <= size - 16 || keep <= 1) break;
+      }
+    }
+    // Пишем в сторону от центра планеты; если там подпись упирается в край окна, переносим на другую сторону.
+    const w = b.w, left = tip[0] < size / 2;
+    let x0 = left ? tip[0] - 6 - w : tip[0] + 6;
+    if (x0 < 8) x0 = tip[0] + 6;
+    if (x0 + w > size - 8) x0 = tip[0] - 6 - w;
+    x0 = Math.max(8, Math.min(size - 8 - w, x0));
+    let y0 = tip[1] - 6;
+    for (let tries = 0; tries < 6 && placed.some((r) => x0 < r[0] + r[2] + 6 && r[0] < x0 + w + 6 && Math.abs(r[1] - y0) < 15); tries++) y0 += 15;
+    placed.push([x0, y0, w]);
+    b.text.setAttribute('x', x0.toFixed(1)); b.text.setAttribute('y', Math.min(size - 8, y0).toFixed(1));
   }
 }
 onDSN(() => { viewer.lastFacts = 0; });
