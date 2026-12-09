@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T09:32:16.786Z",
+  "updated": "2026-12-09T11:45:29.387Z",
   "source": {
     "title": "The Space Devs, Launch Library 2",
     "url": "https://thespacedevs.com/llapi"
@@ -240,6 +240,19 @@
       "url": "https://spacelaunchnow.me/launch/sls-block-1b-artemis-iv/"
     },
     {
+      "id": "26881916-98e7-40bc-954c-88ad6ac7a050",
+      "tag": "mars",
+      "name": "ExoMars 2028 Rosalind Franklin Rover",
+      "rocket": "Falcon Heavy",
+      "provider": "SpaceX",
+      "place": "Kennedy Space Center, FL, USA",
+      "net": "2028-10-31T00:00:00Z",
+      "precision": "Month",
+      "status": "TBD",
+      "desc": "ExoMars 2028 is a second mission of two-part European Space Agency astrobiology project to search for evidence of life on Mars. The primary objective is to land the rover at a site with high potential for finding well-preserved organic material, particularly from the very early history of the planet. The rover is…",
+      "url": "https://spacelaunchnow.me/launch/falcon-heavy-exomars-2028-rosalind-franklin-rover/"
+    },
+    {
       "id": "d7042e81-6420-449d-8154-2611641e9822",
       "tag": "moon",
       "name": "Artemis V",
@@ -329,19 +342,6 @@
       "status": "TBD",
       "desc": "Chang'e 8/CE-8 is scheduled to launch in 2028, including a lander, a rover and a legged robot. The mission will land in the South Pole regions of the Moon to study lunar surface environment around the South Pole and experimenting with resource utilization, including testing an enclosed terrestrial ecosystem in the…",
       "url": "https://spacelaunchnow.me/launch/long-march-5-change-8/"
-    },
-    {
-      "id": "7911261d-1a3a-4252-b00f-9de5b42de73d",
-      "tag": "moon",
-      "name": "Argonaut Mission 1",
-      "rocket": "Ariane 64",
-      "provider": "Arianespace",
-      "place": "Guiana Space Centre, French Guiana",
-      "net": "2030-12-31T00:00:00Z",
-      "precision": "Year",
-      "status": "TBD",
-      "desc": "First mission of the European Space Agency's lunar lander.",
-      "url": "https://spacelaunchnow.me/launch/ariane-64-argonaut-mission-1/"
     }
   ]
 }
