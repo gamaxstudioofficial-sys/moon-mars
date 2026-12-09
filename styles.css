@@ -1,0 +1,699 @@
+/* ============================================================
+   Люди на Луне и Марсе
+   1. Цвета и тема   2. База   3. Шапка   4. Навигация
+   5. Общие блоки    6. Сейчас 7. Хроника 8. Галерея
+   9. Архивы и лента 10. Цифры 11. Барьеры 12. Чек-лист
+   13. Подвал        14. Анимации появления
+   ============================================================ */
+
+/* ---------- 1. Цвета и тема ---------- */
+:root {
+  --bg: #f3f5f9; --surface: #fff; --surface-2: #eef2f7; --ink: #0f1a2b; --mute: #55647a; --line: #d9e0ea;
+  --moon: #2c68b0; --mars: #a85c0a; --moon-bg: #e3edfa; --mars-bg: #faecd3;
+  --ok: #1f7446; --ok-bg: #dcf2e5; --off: #6b7788; --off-bg: #e8ecf1; --warn: #96600a; --warn-bg: #fbeed3; --new: #6a3cc9; --new-bg: #ece5fb; --earth: #197a6e; --earth-bg: #dcf1ee;
+  --shadow: 0 1px 2px rgba(16, 26, 43, .05), 0 10px 28px rgba(16, 26, 43, .06);
+  --hero: #070c14; --moon-l: #8bb9f2; --mars-l: #f2b65c;
+  --wrap: 1120px; --r: 16px; --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #080d15; --surface: #101927; --surface-2: #0c141f; --ink: #e8eef7; --mute: #9aabc0; --line: #1f2d42;
+    --moon: #8bb9f2; --mars: #f2b65c; --moon-bg: #15263d; --mars-bg: #382a11;
+    --ok: #6fcf9b; --ok-bg: #12301f; --off: #8b98aa; --off-bg: #1a2433; --warn: #f0b24a; --warn-bg: #3a2c10; --new: #c0a8ff; --new-bg: #2a2147; --earth: #6fd6c6; --earth-bg: #11302c;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 32px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #080d15; --surface: #101927; --surface-2: #0c141f; --ink: #e8eef7; --mute: #9aabc0; --line: #1f2d42;
+  --moon: #8bb9f2; --mars: #f2b65c; --moon-bg: #15263d; --mars-bg: #382a11;
+  --ok: #6fcf9b; --ok-bg: #12301f; --off: #8b98aa; --off-bg: #1a2433; --warn: #f0b24a; --warn-bg: #3a2c10; --new: #c0a8ff; --new-bg: #2a2147; --earth: #6fd6c6; --earth-bg: #11302c;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 32px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+[data-t="earth"] { --c: var(--earth); --cb: var(--earth-bg) }
+[data-t="moon"] { --c: var(--moon); --cb: var(--moon-bg) }
+[data-t="mars"] { --c: var(--mars); --cb: var(--mars-bg) }
+[data-t="tech"] { --c: var(--mute); --cb: var(--off-bg) }
+
+/* ---------- 2. База ---------- */
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: calc(68px + env(safe-area-inset-top, 0px)) }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 "Golos Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--hero); z-index: 30 }
+h1, h2, h3, p { margin: 0 }
+a { color: var(--moon) }
+button, input { font: inherit }
+:focus-visible { outline: 3px solid var(--moon); outline-offset: 2px; border-radius: 6px }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 40; background: #fff; color: #000; padding: 8px 14px; border-radius: 8px }
+.skip:focus { left: 8px }
+.dim { color: var(--mute); font-size: 14px }
+.note { color: var(--mute); font-size: 14px; margin-top: 12px; max-width: 80ch }
+.noscript { max-width: var(--wrap); margin: 20px auto; padding: 0 18px; color: var(--mute) }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
+}
+
+/* Кнопки */
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; background: #fff; color: #0a1019; transition: transform .2s var(--ease), background-color .2s, border-color .2s, box-shadow .2s }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, .18) }
+.btn:active { transform: none }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; opacity: .85 }
+.btn.ghost:hover { opacity: 1 }
+.btn.sm { padding: 8px 15px; font-size: 14px; white-space: nowrap; justify-content: center }
+main .btn { background: var(--ink); color: var(--bg) }
+main .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line) }
+main .btn.ghost:hover { border-color: var(--ink) }
+
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex: none; box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); animation: pulse 2s infinite }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0) } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0) } }
+
+/* ---------- 3. Шапка ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #eaf1fb;
+  padding: clamp(52px, 8vw, 104px) 20px clamp(44px, 6vw, 84px);
+  background:
+    radial-gradient(1000px 560px at 100% -10%, #4a2c12 0, transparent 62%),
+    radial-gradient(900px 480px at -4% 112%, #16305a 0, transparent 60%),
+    var(--hero);
+}
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.hw { position: relative; max-width: var(--wrap); margin: 0 auto; display: grid; gap: 44px; align-items: center }
+@media (min-width: 900px) { .hw { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) } }
+.eyebrow, .kicker { font: 600 11.5px/1.2 "Unbounded", system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; display: flex; gap: 9px; align-items: center }
+.eyebrow { color: #9db0c8; margin-bottom: 18px }
+h1 { font: 600 clamp(36px, 7.2vw, 68px)/1.04 "Unbounded", system-ui, sans-serif; letter-spacing: -.015em; color: #fff; margin-bottom: 18px; text-wrap: balance }
+.sub { font-size: clamp(16px, 2vw, 19px); max-width: 44ch; color: #b7c4d8; margin-bottom: 28px }
+.cta { display: flex; flex-wrap: wrap; gap: 10px }
+.hmeta { margin-top: 26px; font-size: 13.5px; color: #8296b0 }
+
+.hero-text > * { animation: rise .8s var(--ease) both }
+.hero-text > :nth-child(2) { animation-delay: .08s }
+.hero-text > :nth-child(3) { animation-delay: .16s }
+.hero-text > :nth-child(4) { animation-delay: .24s }
+.hero-text > :nth-child(5) { animation-delay: .32s }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) } }
+
+/* Сцена: Солнце светит справа сверху, планеты рисуются на WebGL (js/globe.js) */
+.sun { position: absolute; right: clamp(-200px, -13vw, -80px); top: clamp(-200px, -13vw, -80px); width: clamp(240px, 36vw, 540px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 4%, #fff6d6 7%, rgba(255, 205, 110, .85) 13%, rgba(255, 150, 50, .34) 30%, rgba(255, 120, 30, .12) 50%, transparent 70%);
+  animation: sunpulse 8s ease-in-out infinite }
+.sun::before, .sun::after { content: ""; position: absolute; inset: 0; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 12%, #000 20%, transparent 66%); mask: radial-gradient(circle, transparent 12%, #000 20%, transparent 66%) }
+.sun::before { background: repeating-conic-gradient(from 0deg, rgba(255, 214, 140, .14) 0 3deg, transparent 3deg 13deg); animation: spin 160s linear infinite }
+.sun::after { background: repeating-conic-gradient(from 6deg, rgba(255, 240, 200, .09) 0 2deg, transparent 2deg 21deg); animation: spin 240s linear infinite reverse }
+@keyframes sunpulse { 50% { scale: 1.04; opacity: .9 } }
+/* Параллакс: переменные --px и --py (от −0,5 до 0,5) ставит js/fx.js по положению курсора */
+.sun { translate: calc(var(--px, 0) * -26px) calc(var(--py, 0) * -18px); transition: translate .6s var(--ease) }
+.orbs { translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 8px); transition: translate .6s var(--ease) }
+
+.scene { display: grid; gap: 16px; justify-items: center; min-width: 0 }
+.orbs { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.6vw, 18px) }
+.orb { display: grid; justify-items: center; min-width: 84px; animation: rise 1s var(--ease) .3s both }
+.orb.moon { animation-delay: .42s; margin-bottom: clamp(36px, 7vw, 92px) }
+.orb.mars { animation-delay: .54s }
+.globe { position: relative; width: var(--d); aspect-ratio: 1; animation: float 9s ease-in-out infinite }
+.orb.earth .globe { --d: clamp(138px, 21vw, 270px); --pad: 8% }
+.orb.moon .globe { --d: clamp(64px, 8.4vw, 104px); --pad: 2%; animation-duration: 7s; animation-delay: -2s }
+.orb.mars .globe { --d: clamp(100px, 13.5vw, 170px); --pad: 5%; animation-duration: 11s; animation-delay: -4s }
+/* Запасная фотография: видна, пока грузятся карты, и если в браузере нет WebGL */
+.globe::before { content: ""; position: absolute; inset: var(--pad); border-radius: 50%; background-color: var(--hero); background-repeat: no-repeat; box-shadow: inset -18px -14px 34px rgba(0, 0, 0, .6), inset 6px 6px 14px rgba(255, 255, 255, .1); transition: opacity .9s }
+.orb.earth .globe::before { background-image: url("assets/disc-earth.jpg"); background-size: 152%; background-position: 50.6% 52.6% }
+.orb.moon .globe::before { background-image: url("assets/disc-moon.jpg"); background-size: auto 256%; background-position: 55.7% 58.2% }
+/* На снимке Луна занимает 40% высоты кадра и стоит чуть правее и ниже центра: отсюда масштаб 256% и сдвиг. */
+.orb.mars .globe::before { background-image: url("assets/disc-mars.jpg"); background-size: cover }
+.globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 50%; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity .9s; -webkit-tap-highlight-color: transparent }
+.globe canvas.grab { cursor: grabbing }
+.globe canvas:focus-visible { outline: 2px solid rgba(255, 255, 255, .75); outline-offset: 2px; border-radius: 50% }
+.globe.ready canvas { opacity: 1 }
+.globe.ready::before { opacity: 0 }
+@keyframes float { 50% { translate: 0 -9px } }
+@keyframes spin { to { rotate: 360deg } }
+
+.cap { background: none; border: 0; color: #eaf1fb; display: grid; justify-items: center; gap: 2px; cursor: pointer; padding: 8px 8px 10px; border-radius: 16px; transition: background-color .25s }
+.cap:hover { background: rgba(255, 255, 255, .08) }
+.cap:focus-visible { outline-color: #fff }
+.cap .name { font: 600 16px "Unbounded", system-ui, sans-serif }
+.cap small { font-size: 12.5px; color: #8fa2bb; white-space: nowrap }
+.cap .live-num { font-size: 14px; font-weight: 600; color: #dbe6f5; font-variant-numeric: tabular-nums }
+
+.scene-ctl { display: grid; justify-items: center; gap: 10px; text-align: center; animation: rise 1s var(--ease) .7s both }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14) }
+.seg button { border: 0; background: none; color: #c9d6e8; font-weight: 600; font-size: 13.5px; padding: 6px 15px; border-radius: 999px; cursor: pointer; transition: background-color .25s, color .25s }
+.seg button:hover { color: #fff }
+.seg button[aria-pressed="true"] { background: #fff; color: #0a1019 }
+.seg button:focus-visible { outline-color: #fff }
+.scene-hint { font-size: 13px; color: #8fa2bb; max-width: min(48ch, 100%); min-height: 2.9em }
+.scene-ctl { max-width: 100% }
+/* На телефоне три планеты должны уместиться в одну строку */
+@media (max-width: 480px) {
+  .orbs { gap: 2px; max-width: 100% }
+  .orb { min-width: 0; flex: 1 1 auto }
+  .orb.earth .globe { --d: clamp(112px, 35vw, 138px) }
+  .orb.moon .globe { --d: clamp(54px, 16vw, 64px) }
+  .orb.mars .globe { --d: clamp(84px, 25vw, 100px) }
+  .orb.moon { margin-bottom: 30px }
+  .cap { padding: 6px 2px 8px }
+  .cap .name { font-size: 14px }
+  .cap .live-num { font-size: 12.5px }
+  .cap small { font-size: 11.5px; white-space: normal; text-align: center; max-width: 98px; line-height: 1.25 }
+  .cap .live-num { white-space: nowrap }
+}
+
+/* Окно осмотра планеты */
+#pv { border: 0; border-radius: 20px; padding: 0; width: min(96vw, 1040px); max-width: none; max-height: 94vh; background: radial-gradient(circle at 46% 8%, rgba(255, 170, 70, .13), transparent 42%), radial-gradient(circle at 6% 96%, rgba(40, 80, 150, .22), transparent 50%), #070c14; color: #e8eef7; overflow: auto; box-shadow: 0 30px 90px rgba(0, 0, 0, .6) }
+#pv[open] { display: grid; animation: pop .3s var(--ease) }
+@media (min-width: 820px) { #pv[open] { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center } }
+#pv::backdrop { background: rgba(4, 7, 12, .9); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px) }
+.pv-left { display: grid; gap: 0; align-content: center; min-width: 0 }
+.pv-stage { position: relative; aspect-ratio: 1; width: 100%; max-width: 70vh; margin: 0 auto }
+/* Машина времени под планетой */
+.pv-time { display: grid; gap: 10px; padding: 12px 18px 16px; min-width: 0 }
+.pv-t-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px }
+.pv-t-when { margin: 0; display: grid; gap: 1px; min-width: 0 }
+.pv-t-when b { font: 600 16px/1.25 "Unbounded", system-ui, sans-serif; color: #fff; font-variant-numeric: tabular-nums }
+.pv-t-when span { font-size: 12.5px; color: #8296b0; font-variant-numeric: tabular-nums }
+.pv-time.past .pv-t-when b { color: #ffd15c }
+#pv-t-now { padding: 6px 13px; font-size: 13px; flex: none }
+#pv-t-now[hidden] { display: none }
+.pv-t-ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.pv-t-ctl button, .pv-t-ctl select, .pv-t-ctl input { height: 34px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #e8eef7; font: 500 13px "Golos Text", system-ui, sans-serif; padding: 0 11px; cursor: pointer; transition: background-color .2s, border-color .2s; color-scheme: dark }
+.pv-t-ctl button:hover, .pv-t-ctl select:hover, .pv-t-ctl input:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4) }
+.pv-t-ctl :focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+.pv-t-ctl .play { width: 40px; padding: 0; display: grid; place-items: center; background: #fff; border-color: #fff; color: #0a1019 }
+.pv-t-ctl .play:hover { background: #ffe9b0; border-color: #ffe9b0 }
+.pv-t-ctl .play svg { fill: currentColor }
+.pv-t-ctl .play .i-pause, .pv-t-ctl .play[aria-pressed="true"] .i-play { display: none }
+.pv-t-ctl .play[aria-pressed="true"] .i-pause { display: block }
+.pv-t-ctl select option { color: #0a1019; background: #fff }
+.pv-t-ctl input { min-width: 0; flex: 1 1 170px; max-width: 220px }
+.pv-moments { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; -webkit-overflow-scrolling: touch }
+.pv-moments .pv-chip { flex: none }
+.pv-moments .pv-chip.on { background: #ffd15c; border-color: #ffd15c; color: #0a1019 }
+.pv-moments:empty { display: none }
+.pv-m.moonpt { --mc: #cfd6e2 }
+.pv-m.temp { --mc: #ffd15c }
+.scene-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+#pv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; border-radius: 50%; transition: border-radius .5s var(--ease) }
+/* При приближении круглое окно становится прямоугольным: так видно больше поверхности */
+.pv-stage.zoomed #pv-canvas { border-radius: 18px }
+#pv-canvas.grab { cursor: grabbing }
+#pv-canvas:focus-visible { outline: 2px solid rgba(255, 255, 255, .6); outline-offset: -6px }
+.pv-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+/* Маршруты марсоходов поверх планеты */
+.pv-routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden }
+.pv-routes polyline { fill: none; stroke-linejoin: round; stroke-linecap: round }
+.pv-routes .halo { stroke: rgba(0, 0, 0, .6); stroke-width: 5.5 }
+.pv-routes .line { stroke-width: 2.4 }
+.pv-routes .start { fill: #fff; stroke: rgba(0, 0, 0, .7); stroke-width: 1.5 }
+.pv-tip { position: absolute; left: 0; top: 0; margin: 0; max-width: 260px; padding: 6px 10px; border-radius: 10px; background: rgba(7, 12, 20, .92); border: 1px solid rgba(255, 255, 255, .2); color: #fff; font-size: 12.5px; line-height: 1.35; pointer-events: none; z-index: 1 }
+.pv-tip[hidden], #pv-route[hidden] { display: none }
+.pv-m { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 0; border: 0; background: none; cursor: pointer; pointer-events: auto; font: 600 12.5px "Golos Text", system-ui, sans-serif; white-space: nowrap; color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .9); will-change: transform, opacity }
+.pv-m:hover { color: #ffe9b0 }
+.pv-m.on { color: #ffd15c }
+.pv-m.on::before { background: #ffd15c; scale: 1.35 }
+.pv-m.left { padding: 4px 0 4px 6px }
+.pv-m::before { content: ""; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--mc, #fff); border: 2px solid rgba(0, 0, 0, .55); box-shadow: 0 0 0 0 var(--mc, #fff); animation: mark 2.4s infinite }
+.pv-m.left { flex-direction: row-reverse }
+.pv-m.left::before { margin-left: 0; margin-right: -4.5px }
+.pv-m.sunpt { --mc: #ffd15c }
+.pv-m.isspt::before { background: #fff; border: 3px solid #e5484d; width: 8px; height: 8px }
+@keyframes mark { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55) } 70%, 100% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0) } }
+.pv-stage { overflow: hidden }
+.pv-zoom { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 6px }
+.pv-zoom button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: rgba(7, 12, 20, .7); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s, scale .2s var(--ease) }
+.pv-zoom button:hover { background: rgba(40, 60, 95, .9); scale: 1.08 }
+.pv-zoom button:focus-visible { outline-color: #fff }
+#pv-zlabel { font: 600 12px "Unbounded", system-ui, sans-serif; color: #dbe6f5; text-shadow: 0 1px 3px #000; margin-left: 4px; font-variant-numeric: tabular-nums }
+.pv-scale { position: absolute; right: 14px; bottom: 16px; display: grid; justify-items: end; gap: 3px; font-size: 12px; color: #dbe6f5; text-shadow: 0 1px 3px #000; pointer-events: none }
+.pv-scale i { display: block; height: 6px; border: 2px solid #fff; border-top: 0; box-shadow: 0 1px 2px rgba(0, 0, 0, .6); transition: width .2s }
+.pv-detail { position: absolute; left: 0; right: 0; top: 10px; margin: 0; text-align: center; font-size: 12px; color: #9db0c8; text-shadow: 0 1px 3px #000; pointer-events: none }
+#pv-clouds-l[hidden] { display: none }
+.pv-side { padding: 22px 24px 26px; display: grid; gap: 14px; align-content: center; justify-items: start }
+#pv-overview, #pv-place { display: grid; gap: 14px; justify-items: start; width: 100% }
+#pv-overview[hidden], #pv-place[hidden] { display: none }
+#pv-place { animation: rise .4s var(--ease) }
+.pv-places { display: flex; flex-wrap: wrap; gap: 6px }
+.pv-chip { border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .05); color: #dbe6f5; border-radius: 999px; padding: 6px 12px; font: 500 13px "Golos Text", system-ui, sans-serif; cursor: pointer; transition: background-color .2s, border-color .2s }
+.pv-chip:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4) }
+.pv-chip:focus-visible, #pv .btn:focus-visible { outline-color: #fff }
+#pv .btn.ghost { color: #e8eef7; border-color: rgba(255, 255, 255, .3) }
+#pv-fig { margin: 0; width: 100%; display: grid; gap: 6px }
+#pv-fig[hidden] { display: none }
+#pv-img { display: block; max-width: 100%; max-height: 300px; margin: 0 auto; border-radius: 12px; background: #000 }
+#pv-cap { font-size: 12.5px; color: #8296b0 }
+#pv-cap a { color: #b7c4d8 }
+.pv-side .pv-now { color: #e8eef7; background: rgba(255, 255, 255, .06); border-radius: 12px; padding: 9px 12px; font-size: 14px; width: 100% }
+.pv-side h3 { font: 600 clamp(22px, 3vw, 30px)/1.15 "Unbounded", system-ui, sans-serif; letter-spacing: -.01em }
+.pv-side p { color: #b7c4d8; font-size: 15px }
+.pv-side .dim { color: #8296b0; font-size: 13.5px }
+.pv-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100% }
+.pv-facts li { background: rgba(255, 255, 255, .06); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; color: #9db0c8; line-height: 1.3 }
+.pv-facts b { display: block; font-size: 16px; color: #fff; font-variant-numeric: tabular-nums }
+.pv-opts { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center }
+.pv-side .chk { color: #b7c4d8 }
+#pv .lbx { z-index: 2 }
+
+/* Окно поиска */
+#search { border: 1px solid var(--line); border-radius: 18px; padding: 0; width: min(94vw, 640px); max-width: none; margin-top: min(12vh, 110px); max-height: min(76vh, 620px); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); overflow: hidden }
+#search[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: pop .22s var(--ease) }
+#search::backdrop { background: rgba(4, 7, 12, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px) }
+.sr-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--mute) }
+.sr-top svg { flex: none }
+#sr-in { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 500 17px "Golos Text", system-ui, sans-serif; padding: 6px 0 }
+#sr-in::placeholder { color: var(--mute); font-weight: 400 }
+.sr-x { flex: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--mute); border-radius: 8px; padding: 4px 8px; font: 500 12px "Golos Text", system-ui, sans-serif; cursor: pointer }
+.sr-x:hover { color: var(--ink) }
+#sr-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain }
+#sr-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 9px 10px 9px 12px; border-radius: 10px; border-left: 3px solid var(--c, transparent); cursor: pointer }
+#sr-list li[aria-selected="true"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line) }
+.sr-type { grid-row: 1 / span 2; align-self: center; width: 96px; line-height: 1.25; font: 600 10px "Unbounded", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--c, var(--mute)) }
+#sr-list b { font-weight: 600; font-size: 15.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#sr-list mark { background: color-mix(in srgb, var(--mars) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 1px }
+#sr-list small { grid-column: 2; font-size: 13px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.sr-foot { margin: 0; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--mute) }
+@media (max-width: 520px) { #search { margin-top: 10px; max-height: 80vh } .sr-type { min-width: 0; grid-row: auto; grid-column: 1 / -1 } #sr-list li { grid-template-columns: minmax(0, 1fr) } #sr-list small { grid-column: 1 } }
+/* Подсветка записи, к которой перешли из поиска */
+.hit { animation: hit 2.4s var(--ease) }
+@keyframes hit { 0%, 55% { outline: 3px solid var(--mars); outline-offset: 3px } 100% { outline: 3px solid transparent; outline-offset: 8px } }
+
+/* ---------- 4. Навигация ---------- */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(7, 12, 20, .86); -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid #18243a }
+.nav-in { max-width: calc(var(--wrap) + 36px); margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 18px }
+.brand { display: flex; align-items: center; gap: 9px; flex: none; font: 600 12.5px "Unbounded", system-ui, sans-serif; color: #fff; text-decoration: none; white-space: nowrap }
+.logo { width: 22px; height: 14px; flex: none; background: radial-gradient(circle at 7px 7px, #cfd8e6 0 6.5px, transparent 7px), radial-gradient(circle at 16px 8px, #e8823c 0 5.5px, transparent 6px) }
+@media (max-width: 560px) { .brand { font-size: 0; gap: 0 } }
+.links { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); padding: 0 8px }
+.links::-webkit-scrollbar { display: none }
+.links a { flex: none; color: #b9c7da; text-decoration: none; font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 999px; white-space: nowrap; transition: background-color .2s, color .2s }
+.links a:hover { background: rgba(255, 255, 255, .08); color: #fff }
+.links a[aria-current="true"] { background: rgba(255, 255, 255, .15); color: #fff }
+.find { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid #25344c; background: rgba(255, 255, 255, .04); color: #b9c7da; font: 500 13.5px "Golos Text", system-ui, sans-serif; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s }
+.find:hover { background: rgba(255, 255, 255, .1); color: #fff; border-color: #3a4d6b }
+.find kbd { font: 500 11px "Golos Text", system-ui, sans-serif; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, .1); color: #9db0c8 }
+.find[hidden] { display: none }
+@media (max-width: 760px) { .find { width: 36px; padding: 0; justify-content: center } .find span, .find kbd { display: none } }
+.theme { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #25344c; background: transparent; color: #dbe6f5; cursor: pointer; transition: background-color .2s, rotate .5s var(--ease) }
+.theme:hover { background: rgba(255, 255, 255, .1); rotate: 20deg }
+.theme svg { fill: currentColor; stroke: currentColor }
+.theme .i-moon { stroke: none }
+/* В тёмной теме показываем солнце (нажатие включит светлую), в светлой — месяц */
+.theme .i-sun { display: none }
+:root[data-theme="dark"] .theme .i-sun { display: block }
+:root[data-theme="dark"] .theme .i-moon { display: none }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .i-sun { display: block }
+  :root:not([data-theme="light"]) .theme .i-moon { display: none }
+}
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--moon-l), var(--mars-l)) }
+
+/* ---------- 5. Общие блоки ---------- */
+main { max-width: calc(var(--wrap) + 36px); margin: 0 auto; padding: 0 18px 80px }
+section { padding-top: clamp(52px, 7vw, 88px) }
+.sh { margin-bottom: 24px; max-width: 760px }
+.kicker { color: var(--mute); margin-bottom: 12px }
+h2 { font: 600 clamp(23px, 3.4vw, 31px)/1.2 "Unbounded", system-ui, sans-serif; letter-spacing: -.01em; margin-bottom: 10px; text-wrap: balance }
+.h2-sub { margin: 56px 0 20px }
+h3, .h3 { font: 600 17px/1.3 "Golos Text", system-ui, sans-serif }
+.h3 { margin: 30px 0 12px }
+.lede { color: var(--mute); max-width: 68ch }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; padding: 18px; color: var(--mute); grid-column: 1 / -1; list-style: none }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 15px; font-weight: 500; font-size: 14px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ease) }
+.chip:hover { border-color: var(--mute) }
+.chip:active { transform: scale(.96) }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+
+.badge { justify-self: start; margin-top: 5px; font-size: 12.5px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: var(--cb, var(--off-bg)); color: var(--ink) }
+
+details { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--c, var(--line)); border-radius: 14px; transition: border-color .2s, box-shadow .2s }
+details:hover { box-shadow: var(--shadow) }
+details[open] { background: linear-gradient(var(--cb, var(--surface)), var(--surface) 110px) }
+summary { cursor: pointer; padding: 14px 44px 14px 16px; list-style: none; display: grid; gap: 2px; position: relative; border-radius: 12px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; position: absolute; right: 18px; top: 22px; width: 9px; height: 9px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); rotate: 45deg; transition: rotate .3s var(--ease), translate .3s var(--ease) }
+details[open] > summary::after { rotate: 225deg; translate: 0 4px }
+.what { font-size: 17px; font-weight: 600; line-height: 1.35 }
+details > div { padding: 0 16px 14px; color: var(--mute) }
+details > div p { margin-bottom: 8px }
+details[open] > div { animation: rise .35s var(--ease) }
+
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow) }
+table { border-collapse: collapse; width: 100%; min-width: 560px }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px }
+tbody tr:last-child > * { border-bottom: 0 }
+tbody tr { transition: background-color .2s }
+tbody tr:hover { background: var(--surface-2) }
+th { font-weight: 600 }
+thead th { font: 600 12px "Unbounded", system-ui, sans-serif; letter-spacing: .04em; color: var(--mute); background: var(--surface-2) }
+thead th.m { color: var(--moon) } thead th.r { color: var(--mars) }
+
+/* Пометки «новое с прошлого визита» */
+.newb { justify-self: start; align-self: center; display: inline-block; font: 600 10px/1.2 "Unbounded", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--new-bg); color: var(--new); white-space: nowrap }
+.imeta > .newb::before { content: none }
+.fl-row .newb { grid-column: 1 / -1; margin-top: 4px }
+summary .newb { margin-top: 5px }
+.whatsnew { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; padding: 10px 14px; border-radius: 14px; background: var(--new-bg); border: 1px solid color-mix(in srgb, var(--new) 35%, transparent); font-size: 14.5px }
+.whatsnew[hidden] { display: none }
+.whatsnew .newb { background: var(--new); color: var(--surface) }
+.wn-links { display: flex; flex-wrap: wrap; gap: 6px 14px }
+.wn-link { color: var(--ink); font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 1px }
+.whatsnew .linkbtn { margin-left: auto; color: var(--new) }
+.linkbtn.plain::before { content: none }
+/* Точка у раздела в навигации, где есть новое */
+.links a.has-new { position: relative }
+.links a.has-new::after { content: ""; position: absolute; top: 5px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: #c0a8ff; box-shadow: 0 0 0 2px rgba(7, 12, 20, .9) }
+
+/* Сводка под шапкой и кнопки-ссылки */
+section.brief { padding-top: 26px }
+.brief-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@media (min-width: 900px) { .brief-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.bf { display: grid; gap: 4px; align-content: start; padding: 13px 34px 14px 15px; position: relative; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--line)); border-radius: 14px; box-shadow: var(--shadow); transition: translate .25s var(--ease), border-color .25s }
+.bf::after { content: "→"; position: absolute; right: 13px; top: 11px; color: var(--mute); transition: translate .25s var(--ease), color .25s }
+.bf:hover { translate: 0 -3px }
+.bf:hover::after { translate: 3px 0; color: var(--ink) }
+.bf-k { font: 600 10.5px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--c, var(--mute)) }
+.bf b { font-weight: 600; font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.bf-s { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums }
+.linkbtn { border: 0; background: none; padding: 2px 0; color: var(--moon); font: 500 14px "Golos Text", system-ui, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; justify-self: start }
+.linkbtn::before { content: "◍ "; text-decoration: none; display: inline-block; margin-right: 4px }
+.linkbtn:hover { color: var(--ink) }
+.no-globe [data-show] { display: none }   /* в браузере без WebGL объёмных планет нет, кнопки прячем */
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 15; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; box-shadow: var(--shadow); transition: opacity .3s, translate .3s var(--ease) }
+.totop[hidden] { display: grid; place-items: center; opacity: 0; translate: 0 12px; pointer-events: none }
+.totop:not([hidden]) { display: grid; place-items: center }
+.totop:hover { translate: 0 -3px }
+
+/* ---------- 6. Сейчас ---------- */
+.now { display: grid; gap: 14px }
+@media (min-width: 980px) {
+  .now { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  /* Карта орбит во всю ширину: схема слева, показатели и ползунок справа */
+  .orbit { grid-column: 1 / -1; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); column-gap: 32px; align-items: start }
+  .orbit > * { grid-column: 2 }
+  .orbit > svg { grid-column: 1; grid-row: 1 / span 7; align-self: center }
+}
+.live { border-top: 4px solid var(--c) }
+.live-head { display: flex; gap: 16px; align-items: center; margin-bottom: 18px }
+.live-head h3 { font: 600 12px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-bottom: 4px }
+.big { font: 600 clamp(22px, 3vw, 27px)/1.15 "Unbounded", system-ui, sans-serif; letter-spacing: -.01em }
+.clock { font-variant-numeric: tabular-nums }
+.phase { width: 76px; height: 76px; flex: none; filter: drop-shadow(0 0 14px rgba(150, 185, 255, .3)) }
+.phase .dark { fill: #1a2536; stroke: #33445c; stroke-width: 1 }
+.phase .lit { fill: #eef2f8 }
+.phase .shade { opacity: .14 }
+.mini-earth { width: 76px; height: 76px; flex: none; border-radius: 50%; background: url("assets/disc-earth.jpg") 50.6% 52.6% / 152% no-repeat, radial-gradient(circle at 32% 28%, #7fc0ff, #2f6fc4 55%, #12336e); box-shadow: inset -9px -7px 16px rgba(0, 0, 0, .45), 0 0 16px rgba(90, 160, 255, .3) }
+.mini-mars { width: 76px; height: 76px; flex: none; border-radius: 50%; background: url("assets/disc-mars.jpg") center / cover, radial-gradient(circle at 32% 28%, #f6b982, #c8662b 56%, #6a2c11); box-shadow: inset -9px -7px 16px rgba(0, 0, 0, .45), 0 0 16px rgba(255, 150, 80, .25) }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin: 0 }
+.stats > div { border-top: 1px solid var(--line); padding-top: 10px }
+.stats dt { font-size: 13px; color: var(--mute) }
+.stats dd { margin: 2px 0 0; font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums }
+.stats dd.sub { font-weight: 400; font-size: 13px; color: var(--mute) }
+
+.orbit { display: grid; gap: 12px; align-content: start }
+#orbit { width: 100%; max-width: 440px; margin: 0 auto; display: block; overflow: visible }
+.o-path { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 3 4 }
+.o-link { stroke: var(--mute); stroke-width: 1.2; stroke-dasharray: 2 3 }
+.o-sun { fill: #ffd15c }
+.o-glow { fill: #ffd15c; opacity: .18; animation: glow 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box }
+@keyframes glow { 50% { opacity: .32; scale: 1.25 } }
+.o-earth { fill: #4c8fe6; stroke: var(--surface); stroke-width: 1.5 }
+.o-mars { fill: #e0763a; stroke: var(--surface); stroke-width: 1.5 }
+.o-lab { fill: var(--ink); font: 600 11px "Golos Text", system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3px }
+.o-read { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px }
+.o-read span { display: block; font-size: 13px; color: var(--mute) }
+.o-read b { font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap }
+@media (max-width: 520px) { .o-read { grid-template-columns: 1fr 1fr } .o-read > :first-child { grid-column: 1 / -1 } }
+.o-status { font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 10px; background: var(--surface-2); color: var(--mute); transition: background-color .3s, color .3s }
+.o-status.open { background: var(--ok-bg); color: var(--ok) }
+.o-ctl { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start }
+@media (max-width: 520px) { .o-ctl { grid-template-columns: 1fr 1fr } .o-slider { grid-column: 1 / -1; grid-row: 1 } }
+.o-slider { padding-top: 7px; min-width: 0 }
+input[type="range"] { width: 100%; margin: 0; accent-color: var(--mars); cursor: pointer; display: block }
+.o-ticks { position: relative; height: 30px; margin: 4px 8px 0; font-size: 11.5px; color: var(--mute) }
+.o-ticks span { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; padding-top: 9px; line-height: 1.2; text-align: center }
+.o-ticks span::before { content: ""; position: absolute; left: 50%; top: 0; height: 6px; border-left: 2px solid var(--c, var(--mute)) }
+.o-ticks .t-win { --c: var(--ok) } .o-ticks .t-close { --c: var(--mars) }
+.keydates { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.keydates li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; border-top: 1px solid var(--line); padding-top: 9px; font-size: 14.5px }
+.keydates span { color: var(--mute) }
+
+/* Карта дня и ночи */
+.daymap { display: grid; gap: 12px; align-content: start }
+@media (min-width: 980px) { .daymap { grid-column: 1 / -1 } }
+.dm-map { position: relative; border-radius: 12px; overflow: hidden; background: #05090f; aspect-ratio: 2 / 1; cursor: crosshair; touch-action: pan-y }
+#dm-canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s }
+.dm-map.ready #dm-canvas { opacity: 1 }
+#dm-track { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+#dm-track path { fill: none; stroke: #fff; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round }
+.dm-future { opacity: .75 }
+.dm-past { opacity: .45; stroke-dasharray: 3 5 }
+.dm-pin { position: absolute; translate: -50% -50%; pointer-events: none }
+.dm-pin[hidden] { display: none }
+.dm-sun, .dm-moon { width: 18px; height: 18px; border-radius: 50%; transition: left 1s linear, top 1s linear }
+.dm-sun { background: radial-gradient(circle, #fff 0 30%, #ffd15c 55%); box-shadow: 0 0 0 4px rgba(255, 209, 92, .25), 0 0 22px 8px rgba(255, 190, 70, .55) }
+.dm-moon { background: radial-gradient(circle at 35% 35%, #f4f7fb, #aeb9c9 70%); box-shadow: 0 0 0 2px rgba(5, 9, 15, .6), 0 0 12px 3px rgba(200, 215, 240, .45) }
+.dm-iss { display: flex; align-items: center; gap: 7px; translate: -7px -50%; color: #fff; font-size: 12.5px; transition: left 1s linear, top 1s linear }
+.dm-iss i { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #e5484d; box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); animation: mark 2s infinite; flex: none }
+.dm-iss b { font-weight: 600; padding: 1px 7px; border-radius: 999px; background: rgba(5, 9, 15, .72); white-space: nowrap }
+.dm-iss.dark i { background: #9aa7b8 }
+.dm-cross { width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6) }
+.dm-probe { font-size: 14px; color: var(--mute); min-height: 1.55em; font-variant-numeric: tabular-nums }
+.dm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@media (min-width: 860px) { .dm-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.dm-key { display: inline-block; position: static; width: 10px; height: 10px; margin-right: 7px; vertical-align: -1px; box-shadow: none; transition: none }
+
+/* ---------- 6а. Аппараты ---------- */
+.fleet { display: grid; gap: 14px; align-items: start }
+@media (min-width: 900px) { .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.fl-card { border-top: 4px solid var(--c); display: grid; gap: 16px }
+.fl-head { display: flex; gap: 18px; align-items: center }
+.fl-head h3 { font: 600 12px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-bottom: 8px }
+.fl-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px }
+.fl-stats li { font-size: 13px; color: var(--mute); line-height: 1.3 }
+.fl-stats b { display: block; font: 600 26px/1.1 "Unbounded", system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums }
+.fl-about { font-size: 14.5px; color: var(--mute) }
+/* Схема: диск планеты и точки-аппараты на орбитах. Не в масштабе. */
+.sys { position: relative; width: 132px; aspect-ratio: 1; flex: none }
+.sys-disc { position: absolute; inset: 0; margin: auto; width: 50px; height: 50px; border-radius: 50%; box-shadow: inset -6px -5px 12px rgba(0, 0, 0, .5), 0 0 18px var(--cb) }
+[data-t="moon"] > .fl-head .sys-disc { background: url("assets/disc-moon.jpg") 55.7% 58.2% / auto 256% no-repeat, radial-gradient(circle at 32% 28%, #f4f7fb, #b8c4d4 56%, #6f7d93) }
+[data-t="mars"] > .fl-head .sys-disc { background: url("assets/disc-mars.jpg") center / cover no-repeat, radial-gradient(circle at 32% 28%, #f6b982, #c8662b 56%, #6a2c11) }
+.sys .ring { position: absolute; inset: var(--i); border-radius: 50%; border: 1px dashed var(--line); animation: spin var(--T) linear infinite }
+.sys .ring.rev { animation-direction: reverse }
+.sys .ring i { position: absolute; inset: 0; rotate: var(--a) }
+.sys .ring i::after { content: ""; position: absolute; top: 50%; left: -4px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c) }
+.fl-group h4 { margin: 0 0 8px; font: 600 11.5px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mute) }
+.fl-list { display: grid; gap: 8px }
+.fl-row { border-left-width: 4px; border-radius: 12px; box-shadow: none }
+.fl-row[data-st="limited"] { --c: var(--warn) }
+.fl-row[data-st="unclear"], .fl-row[data-st="ended"] { --c: var(--off); --cb: var(--off-bg) }
+.fl-row summary { padding: 10px 40px 10px 14px; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline }
+.fl-row summary::after { top: 17px; right: 16px }
+.fl-name { font-weight: 600; font-size: 16px; line-height: 1.3 }
+.fl-sub { grid-column: 1; font-size: 13px; color: var(--mute) }
+.fl-dur { grid-column: 2; grid-row: 1; font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap }
+.fl-row .badge { grid-column: 1 / -1; margin-top: 4px }
+.fl-row[data-st="limited"] .badge { background: var(--warn-bg); color: var(--warn) }
+.fl-row > div { padding: 0 14px 12px; font-size: 15px }
+@media (max-width: 460px) { .fl-row summary { grid-template-columns: 1fr } .fl-dur { grid-column: 1; grid-row: auto } .sys { width: 108px } .sys-disc { width: 40px; height: 40px } }
+
+/* ---------- 7. Хроника ---------- */
+.tl-wrap { display: grid; gap: 18px }
+@media (min-width: 980px) { .tl-wrap { grid-template-columns: 290px minmax(0, 1fr); gap: 32px; align-items: start } .tl-side { position: sticky; top: 76px } }
+.tl-side .chips { margin-bottom: 14px }
+.tl-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px }
+.tl-stats li { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--mute); line-height: 1.3 }
+.tl-stats b { display: block; font: 600 22px "Unbounded", system-ui, sans-serif; color: var(--ink) }
+.tl-next { margin-top: 14px; font-size: 14px; color: var(--mute) }
+.tl-next b { color: var(--ink); display: block; font-size: 15px }
+
+ol.tl { list-style: none; margin: 0; padding: 0; position: relative }
+ol.tl::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--line) }
+.tl li { position: relative; padding-left: 40px; margin-bottom: 12px }
+.tl li.empty { padding-left: 18px }
+.tl li.empty::before, .tl li.now-mark::before { content: none }
+.tl li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--c); box-shadow: 0 0 0 4px var(--bg); transition: scale .3s var(--ease) }
+.tl li:hover::before { scale: 1.2 }
+.tl li[data-s="done"]::before { background: var(--c) }
+.tl li[data-s="active"]::before { background: var(--c); animation: ring 2s infinite }
+.tl li[data-s="missed"]::before { border-color: var(--off) }
+.tl li[data-s="goal"]::before { border-style: dotted }
+@keyframes ring { 0% { box-shadow: 0 0 0 4px var(--bg), 0 0 0 4px var(--c) } 70%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 0 13px transparent } }
+.when { font: 600 12px "Unbounded", system-ui, sans-serif; color: var(--c) }
+.tl li[data-s="missed"] .what { color: var(--mute) }
+.tl li[data-s="done"] .badge { background: var(--ok-bg); color: var(--ok) }
+.tl li[data-s="active"] .badge { background: var(--c); color: var(--bg) }
+.tl li[data-s="missed"] .badge { background: var(--off-bg); color: var(--off) }
+.meta { font-size: 13px }
+.meta a { color: inherit; text-underline-offset: 2px }
+.now-mark { display: flex; align-items: center; gap: 12px; margin: 22px 0 !important; padding-left: 0 !important; font: 600 11.5px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ok) }
+.now-mark .pulse { margin-left: 8px; box-shadow: 0 0 0 4px var(--bg) }
+.now-mark::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--ok), transparent) }
+
+/* ---------- 7а. Запуски ---------- */
+.launches { display: grid; gap: 12px }
+@media (min-width: 780px) { .launches { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (min-width: 1040px) { .launches { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.ln { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--line)); border-radius: 14px; padding: 14px 16px 16px; display: grid; gap: 6px; align-content: start; transition: translate .25s var(--ease), box-shadow .25s }
+.ln:hover { translate: 0 -3px; box-shadow: var(--shadow) }
+.ln-when { font: 600 12px "Unbounded", system-ui, sans-serif; color: var(--c, var(--mute)) }
+.ln-name { font-weight: 600; font-size: 17px; line-height: 1.3; color: var(--ink); text-decoration: none }
+a.ln-name:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px }
+.ln-sub { font-size: 14px; color: var(--mute) }
+.ln-in { font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums }
+.ln .badge { margin-top: 2px }
+.ln .badge.go { background: var(--ok-bg); color: var(--ok) }
+/* Ближайший запуск: крупная карточка с отсчётом */
+.ln.next { grid-column: 1 / -1; padding: 22px; gap: 14px; box-shadow: var(--shadow); background: linear-gradient(120deg, var(--cb, var(--surface-2)), var(--surface) 55%) }
+@media (min-width: 780px) { .ln.next { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px } .ln.next .ln-info { display: grid; gap: 6px } }
+.ln.next .ln-info { display: grid; gap: 6px }
+.ln.next .ln-name { font: 600 clamp(20px, 2.6vw, 26px)/1.2 "Unbounded", system-ui, sans-serif; letter-spacing: -.01em }
+.ln-desc { font-size: 14.5px; color: var(--mute); max-width: 62ch }
+.tick { display: grid; gap: 8px; justify-items: start }
+.tick-l { font-size: 13px; color: var(--mute) }
+.tick-n { display: flex; gap: 8px }
+.tick-n span { min-width: 62px; padding: 10px 6px 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-align: center; font-size: 11.5px; color: var(--mute); line-height: 1.2 }
+.tick-n b { display: block; font: 600 clamp(22px, 3vw, 30px)/1 "Unbounded", system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 5px }
+@media (max-width: 420px) { .tick-n { gap: 5px } .tick-n span { min-width: 0; flex: 1; padding: 9px 4px 7px } .tick { justify-items: stretch } }
+.launches .more-row { grid-column: 1 / -1; margin-top: 4px }
+
+/* ---------- 8. Галерея ---------- */
+.gal { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@media (min-width: 700px) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (min-width: 1000px) { .gal { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.ph { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #05090f; cursor: zoom-in; color: #fff; text-align: left }
+/* Крупный первый снимок: на телефоне во всю ширину, на широком экране занимает 2×2 ячейки. */
+.ph.lead { grid-column: span 2; aspect-ratio: 16 / 10 }
+@media (min-width: 700px) { .ph.lead { grid-row: span 2; aspect-ratio: auto } }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s, scale .8s var(--ease) }
+.ph img.ok { opacity: 1 }
+.ph:hover img, .ph:focus-visible img { scale: 1.06 }
+.ph::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .06) 50%, transparent 70%) 0 0 / 250% 100%; animation: shimmer 1.6s linear infinite }
+.ph.loaded::before, .ph.noimg::before { content: none }
+@keyframes shimmer { to { background-position: -250% 0 } }
+.ph.noimg { background: linear-gradient(135deg, #17283f, #3b2c12) }
+.ph .cap { position: absolute; inset: auto 0 0; padding: 34px 12px 10px; background: linear-gradient(transparent, rgba(5, 9, 15, .9)); font-size: 14px; font-weight: 600; line-height: 1.3; display: grid; gap: 2px; transition: padding-bottom .3s var(--ease) }
+.ph.lead .cap { font-size: 17px; padding: 60px 16px 14px }
+.ph .cap small { font-weight: 400; font-size: 12.5px; color: #b9c7da }
+.ph:hover .cap { padding-bottom: 14px }
+.ph .dot { position: absolute; top: 10px; right: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px rgba(5, 9, 15, .6) }
+.ph[data-t="moon"] { --c: var(--moon-l) } .ph[data-t="mars"] { --c: var(--mars-l) }
+.ph .new { position: absolute; top: 9px; left: 9px; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(5, 9, 15, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
+.more-row { margin-top: 16px; display: flex; justify-content: center }
+
+#lb { border: 0; border-radius: 18px; padding: 0; width: min(94vw, 1100px); max-width: none; max-height: 94vh; background: var(--surface); color: var(--ink); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .5) }
+#lb[open] { animation: pop .3s var(--ease) }
+@keyframes pop { from { opacity: 0; scale: .96 } }
+#lb::backdrop { background: rgba(4, 7, 12, .88); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px) }
+#lb img { display: block; width: 100%; max-height: 68vh; object-fit: contain; background: #05090f; min-height: 200px }
+#lbc { padding: 14px 18px 18px; display: grid; gap: 6px }
+#lbc b { font-size: 17px }
+#lbc p { color: var(--mute) }
+#lbc .count { font-size: 13px; font-variant-numeric: tabular-nums }
+.lbx, .lbn { position: absolute; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(10, 16, 25, .72); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background-color .2s, scale .2s var(--ease) }
+.lbx:hover, .lbn:hover { background: rgba(10, 16, 25, .95); scale: 1.08 }
+.lbx { top: 10px; right: 10px }
+.lbn { top: min(34vh, 40%); translate: 0 -50% }
+.lbn.prev { left: 10px } .lbn.next { right: 10px }
+.lbx:focus-visible, .lbn:focus-visible { outline-color: #fff; border-radius: 50% }
+
+/* ---------- 9. Архивы и лента ---------- */
+.arch { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) }
+.arch a { display: block; position: relative; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--c, var(--mute)); border-radius: 14px; padding: 14px 38px 14px 16px; text-decoration: none; color: var(--ink); transition: translate .25s var(--ease), box-shadow .25s, border-color .25s }
+.arch a::after { content: "↗"; position: absolute; right: 14px; top: 12px; color: var(--mute); transition: translate .25s var(--ease), color .25s }
+.arch a:hover { translate: 0 -3px; box-shadow: var(--shadow) }
+.arch a:hover::after { translate: 2px -2px; color: var(--ink) }
+.arch b { display: block; font-weight: 600 }
+.arch span { display: block; font-size: 14px; color: var(--mute); margin-top: 3px }
+
+.feed { display: grid; gap: 12px }
+@media (min-width: 780px) { .feed { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.item { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--line)); border-radius: 14px; padding: 14px 16px 16px; display: grid; gap: 7px; align-content: start; transition: translate .25s var(--ease), box-shadow .25s }
+.item:hover { translate: 0 -3px; box-shadow: var(--shadow) }
+.imeta { font-size: 12.5px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center }
+.imeta .src { font-weight: 600; color: var(--c, var(--mute)) }
+.imeta > span + span::before { content: "·"; margin-right: 8px; color: var(--mute); font-weight: 400 }
+.imeta .fresh { color: var(--ok); font-weight: 600; display: inline-flex; gap: 6px; align-items: center }
+.item a { color: var(--ink); font-weight: 600; font-size: 17px; line-height: 1.35; text-decoration: none }
+.item a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px }
+.item p { color: var(--mute); font-size: 15px }
+.feed .more-row { grid-column: 1 / -1; margin-top: 4px }
+
+/* ---------- 10. Цифры ---------- */
+.duo { display: grid; gap: 14px; margin-bottom: 14px }
+@media (min-width: 860px) { .duo { grid-template-columns: 1.25fr 1fr } }
+.discs { display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; margin-top: 18px }
+.discs figure { margin: 0; display: grid; justify-items: center; gap: 12px }
+.discs figcaption { text-align: center; font-size: 13.5px; color: var(--mute); line-height: 1.35 }
+.discs figcaption b { display: block; color: var(--ink); font-size: 15px }
+.w { --u: clamp(96px, 17vw, 168px); display: block; width: calc(var(--u) * var(--k)); aspect-ratio: 1; border-radius: 50%; box-shadow: inset calc(var(--u) * -.07 * var(--k)) calc(var(--u) * -.05 * var(--k)) calc(var(--u) * .14 * var(--k)) rgba(0, 0, 0, .5) }
+/* Настоящие снимки NASA: Земля с борта «Аполлона-17», Марс и Луна те же, что в шапке. Градиенты остаются запасным вариантом. */
+.w.earth { --k: 1; background: url("assets/disc-earth.jpg") 50.6% 52.6% / 152% no-repeat, radial-gradient(circle at 32% 28%, #7fc0ff, #2f6fc4 55%, #12336e) }
+.w.mars { --k: .532; background: url("assets/disc-mars.jpg") center / cover no-repeat, radial-gradient(circle at 32% 28%, #f6b982, #c8662b 56%, #6a2c11) }
+.w.moon { --k: .273; background: url("assets/disc-moon.jpg") 55.7% 58.2% / auto 256% no-repeat, radial-gradient(circle at 32% 28%, #f4f7fb, #b8c4d4 56%, #6f7d93) }
+
+.weight { display: grid; gap: 10px; align-content: start }
+.weight label { font-size: 14px; color: var(--mute) }
+.weight input { width: 130px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-weight: 600; font-size: 18px }
+.w-out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.w-out > div { background: var(--cb); border-radius: 12px; padding: 10px 12px }
+.w-out span { display: block; font-size: 13px; color: var(--mute) }
+.w-out b { font: 600 22px "Unbounded", system-ui, sans-serif; font-variant-numeric: tabular-nums }
+
+.signal { margin-top: 18px; display: grid; gap: 14px }
+.lane { display: grid; grid-template-columns: 52px 1fr 52px; gap: 6px 10px; align-items: center; font-size: 14px; font-weight: 500 }
+.lane > span:nth-of-type(2) { text-align: right; color: var(--c) }
+.lane output { grid-column: 1 / -1; font-size: 13.5px; font-weight: 400; color: var(--mute); font-variant-numeric: tabular-nums; margin-top: -2px }
+.beam { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line) }
+.beam::before { content: ""; position: absolute; inset: 0; border-radius: 5px; background: var(--c); opacity: .35; transform-origin: 0 50%; transform: scaleX(var(--p, 0)) }
+.beam i { position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px 3px var(--c); opacity: var(--on, 0); transition: opacity .3s }
+.s-ctl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center }
+.chk { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--mute); cursor: pointer }
+.chk input { width: 17px; height: 17px; accent-color: var(--mars) }
+.signal .note { margin-top: 0; min-height: 1.5em }
+
+/* ---------- 11. Барьеры ---------- */
+.tech { display: grid; gap: 12px; align-items: start }
+@media (min-width: 900px) { .tech { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.tech details { --c: var(--moon); --cb: var(--moon-bg) }
+.tech details.m { --c: var(--mars); --cb: var(--mars-bg) }
+.tech b { color: var(--ink); font-weight: 600 }
+.bars { margin-top: 16px; padding-bottom: 8px }
+.bars h3 { margin-bottom: 14px }
+.bar { margin-bottom: 14px }
+.bar span { display: block; font-size: 14px; margin-bottom: 5px }
+.track { height: 14px; background: var(--surface-2); border-radius: 7px; position: relative }
+.track::after { content: ""; position: absolute; left: 35.3%; top: -3px; bottom: -3px; border-left: 2px dashed var(--ink) }
+.fill { height: 100%; width: var(--w); min-width: 6px; border-radius: 7px; background: var(--moon); transition: width 1.4s var(--ease) }
+.bars.anim:not(.go) .fill { width: 0; min-width: 0 }
+.bar:nth-child(3) .fill { transition-delay: .12s } .bar:nth-child(4) .fill { transition-delay: .24s } .bar:nth-child(5) .fill { transition-delay: .36s }
+.fill.iss { background: var(--mute) }
+.fill.mars { background: var(--mars) }
+.fill.rng { border: 1px solid var(--mars); background: linear-gradient(90deg, var(--mars) 40.3%, var(--mars-bg) 40.3%) }
+
+/* ---------- 12. Чек-лист ---------- */
+.prog { font-weight: 500; color: var(--mute); margin-bottom: 8px }
+.prog-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 16px; max-width: 420px }
+.prog-bar i { display: block; height: 100%; width: var(--w, 0%); background: linear-gradient(90deg, var(--moon), var(--mars)); border-radius: 3px; transition: width .5s var(--ease) }
+.cl { display: grid; gap: 10px }
+@media (min-width: 780px) { .cl { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.cl label { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color .2s, background-color .2s }
+.cl label:hover { border-color: var(--mute) }
+.cl input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--ok) }
+.cl label:has(input:checked) { background: var(--ok-bg); border-color: transparent }
+.cl input:checked + span { color: var(--mute); text-decoration: line-through }
+
+/* ---------- 13. Подвал ---------- */
+.foot { border-top: 1px solid var(--line); background: var(--surface-2) }
+.foot-in { max-width: calc(var(--wrap) + 36px); margin: 0 auto; padding: 30px 18px calc(36px + env(safe-area-inset-bottom, 0px)); color: var(--mute); font-size: 13.5px; display: grid; gap: 8px; justify-items: start }
+.foot-in b { color: var(--ink) }
+.foot .btn { margin-top: 8px; color: var(--ink); border-color: var(--line) }
+
+/* ---------- 14. Анимации появления ---------- */
+/* Класс .rv ставит скрипт js/fx.js; без скрипта всё видно сразу. */
+.rv { opacity: 0; translate: 0 14px; transition: opacity .5s var(--ease), translate .5s var(--ease) }
+.rv.in { opacity: 1; translate: 0 0 }

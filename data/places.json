@@ -1,0 +1,98 @@
+{
+  "updated": "2026-12-09",
+  "note": "Места на планетах для окна осмотра. Поля: body (earth|moon|mars), lat и lon (градусы, долгота на восток), name (короткая подпись на шаре), title, text, photo: { src (адрес картинки или файл из assets/places), caption, credit, page (страница снимка в архиве) }.",
+  "items": [
+    {
+      "body": "earth", "lat": 28.61, "lon": -80.6, "name": "Мыс Канаверал",
+      "title": "Мыс Канаверал и Космический центр Кеннеди",
+      "text": "Отсюда стартовали все «Аполлоны», а 1 апреля 2026 года ракета SLS отправила экипаж Artemis II в облёт Луны. С соседних площадок летают Falcon Heavy и New Glenn с лунными посадочными аппаратами.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/SLS_MAF_20260401_ArtemisIILaunch_05/SLS_MAF_20260401_ArtemisIILaunch_05~medium.jpg", "caption": "Старт Artemis II, 1 апреля 2026 года", "credit": "NASA", "page": "https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIILaunch_05" }
+    },
+    {
+      "body": "earth", "lat": 25.99, "lon": -97.16, "name": "Starbase",
+      "title": "Starbase, Техас",
+      "text": "Космодром и завод SpaceX на берегу Мексиканского залива. Здесь строят и испытывают Starship: от него зависят и лунный посадочный аппарат для Artemis, и планы полётов к Марсу.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/iss072e220043/iss072e220043~medium.jpg", "caption": "След от запуска Starship, снятый с борта МКС 19 ноября 2024 года", "credit": "NASA", "page": "https://images.nasa.gov/details/iss072e220043" }
+    },
+    {
+      "body": "earth", "lat": 45.96, "lon": 63.31, "name": "Байконур",
+      "title": "Байконур, Казахстан",
+      "text": "Первый космодром мира. Отсюда в 1957 году стартовал первый спутник, а в 1961 году полетел Юрий Гагарин. Отсюда же уходили первые советские аппараты к Луне и Марсу.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/201104050028HQ/201104050028HQ~medium.jpg", "caption": "Старт корабля «Союз ТМА-21», 5 апреля 2011 года", "credit": "NASA/Carla Cioffi", "page": "https://images.nasa.gov/details/201104050028HQ" }
+    },
+    {
+      "body": "earth", "lat": 19.61, "lon": 110.95, "name": "Вэньчан",
+      "title": "Вэньчан, остров Хайнань",
+      "text": "Главный китайский космодром для дальнего космоса. Отсюда на ракетах «Чанчжэн-5» стартовали лунные аппараты Chang'e-5 и Chang'e-6 и марсианский Tianwen-1. Запуск Chang'e-7 к южному полюсу Луны отложен на 2027 год.",
+      "photo": { "src": "assets/places/wenchang.jpg", "caption": "Остров Хайнань из космоса. Космодром стоит на северо-восточном берегу", "credit": "NASA Blue Marble (GIBS)", "page": "https://worldview.earthdata.nasa.gov/" }
+    },
+    {
+      "body": "earth", "lat": 30.4, "lon": 130.97, "name": "Танэгасима",
+      "title": "Танэгасима, Япония",
+      "text": "Космический центр JAXA на острове у южной оконечности Японии. 19 октября 2026 года отсюда стартовал аппарат MMX, который летит к Фобосу, спутнику Марса.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/201402280003HQ/201402280003HQ~medium.jpg", "caption": "Старт ракеты H-IIA со спутником GPM, 28 февраля 2014 года", "credit": "NASA/Bill Ingalls", "page": "https://images.nasa.gov/details/201402280003HQ" }
+    },
+
+    {
+      "body": "moon", "lat": 0.67, "lon": 23.47, "name": "Аполлон-11",
+      "title": "Аполлон-11, Море Спокойствия",
+      "text": "20 июля 1969 года здесь впервые высадились люди. Нил Армстронг и Базз Олдрин провели на поверхности чуть больше двух с половиной часов.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~medium.jpg", "caption": "Базз Олдрин на Луне. Снимал Нил Армстронг", "credit": "NASA", "page": "https://images.nasa.gov/details/as11-40-5903" }
+    },
+    {
+      "body": "moon", "lat": 20.19, "lon": 30.77, "name": "Аполлон-17",
+      "title": "Аполлон-17, долина Тавр-Литтров",
+      "text": "Последняя на сегодня высадка людей на Луну, декабрь 1972 года. Юджин Сернан и Харрисон Шмитт провели на поверхности трое суток и проехали на луноходе около 36 км.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/as17-147-22526/as17-147-22526~medium.jpg", "caption": "Юджин Сернан за рулём лунохода", "credit": "NASA", "page": "https://images.nasa.gov/details/as17-147-22526" }
+    },
+    {
+      "body": "moon", "lat": -45.44, "lon": 177.6, "name": "Chang'e-4",
+      "title": "Chang'e-4, кратер Фон Карман",
+      "text": "3 января 2019 года китайский аппарат первым в истории сел на обратную сторону Луны. Связь с ним идёт через спутник-ретранслятор, потому что Земли отсюда не видно.",
+      "photo": { "src": "assets/places/change4.jpg", "caption": "Кратер Фон Карман поперечником около 180 км, мозаика снимков LRO", "credit": "NASA/GSFC/Arizona State University, карта USGS", "page": "https://www.lroc.im-ldi.com/" }
+    },
+    {
+      "body": "moon", "lat": -69.37, "lon": 32.32, "name": "Chandrayaan-3",
+      "title": "Chandrayaan-3, точка «Шив Шакти»",
+      "text": "23 августа 2023 года здесь сел индийский аппарат «Викрам» с луноходом «Прагьян». Индия стала четвёртой страной, мягко посадившей аппарат на Луну, и первой, кто сел так близко к южному полюсу.",
+      "photo": { "src": "assets/places/chandrayaan3.jpg", "caption": "Район посадки с орбиты, мозаика снимков LRO", "credit": "NASA/GSFC/Arizona State University, карта USGS", "page": "https://www.lroc.im-ldi.com/" }
+    },
+    {
+      "body": "moon", "lat": -89.5, "lon": 0, "name": "Южный полюс",
+      "title": "Южный полюс, кратер Шеклтон",
+      "text": "На дне здешних кратеров никогда не бывает Солнца, и там может сохраняться водяной лёд. На вершинах рядом, наоборот, почти всегда светло. Поэтому именно здесь NASA и Китай планируют лунные базы.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/PIA13523/PIA13523~medium.jpg", "caption": "Южный полюс Луны, мозаика снимков LRO. Кратер Шеклтон в центре", "credit": "NASA/GSFC/Arizona State University", "page": "https://images.nasa.gov/details/PIA13523" }
+    },
+
+    {
+      "body": "mars", "lat": 18.44, "lon": 77.45, "name": "Perseverance",
+      "title": "Perseverance, кратер Езеро",
+      "text": "Марсоход NASA работает здесь с февраля 2021 года. Он изучает дельту древней реки и собирает образцы породы, которые когда-нибудь хотят доставить на Землю.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/PIA26574/PIA26574~medium.jpg", "caption": "Селфи марсохода, май 2025 года. На заднем плане пылевой вихрь", "credit": "NASA/JPL-Caltech/MSSS", "page": "https://images.nasa.gov/details/PIA26574" }
+    },
+    {
+      "body": "mars", "lat": -4.59, "lon": 137.44, "name": "Curiosity",
+      "title": "Curiosity, кратер Гейл",
+      "text": "Работает с августа 2012 года. Марсоход поднимается по склонам горы Шарп высотой около 5 км в центре кратера и читает по слоям породы историю марсианского климата.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/PIA19142/PIA19142~medium.jpg", "caption": "Селфи марсохода на склоне горы Шарп, 2015 год", "credit": "NASA/JPL-Caltech/MSSS", "page": "https://images.nasa.gov/details/PIA19142" }
+    },
+    {
+      "body": "mars", "lat": 25.07, "lon": 109.93, "name": "Чжужун",
+      "title": "«Чжужун», равнина Утопия",
+      "text": "Китайский марсоход сел здесь в мае 2021 года и проработал год. В мае 2022 года он ушёл в спячку на время пылевой зимы и больше не проснулся.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/PIA24914/PIA24914~medium.jpg", "caption": "Марсоход и его следы на снимке камеры HiRISE с орбиты", "credit": "NASA/JPL-Caltech/University of Arizona", "page": "https://images.nasa.gov/details/PIA24914" }
+    },
+    {
+      "body": "mars", "lat": 18.65, "lon": -133.8, "name": "Гора Олимп",
+      "title": "Гора Олимп",
+      "text": "Самый высокий вулкан Солнечной системы: около 22 км над окружающей равниной, это втрое выше Эвереста. Поперечник основания около 600 км.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/PIA00300/PIA00300~medium.jpg", "caption": "Мозаика снимков аппаратов Viking", "credit": "NASA/JPL/USGS", "page": "https://images.nasa.gov/details/PIA00300" }
+    },
+    {
+      "body": "mars", "lat": -13.9, "lon": -59.2, "name": "Долина Маринер",
+      "title": "Долина Маринер",
+      "text": "Система каньонов длиной около 4000 км и глубиной до 7 км. На Земле она протянулась бы через всю территорию США.",
+      "photo": { "src": "https://images-assets.nasa.gov/image/PIA00422/PIA00422~medium.jpg", "caption": "Мозаика снимков аппаратов Viking", "credit": "NASA/JPL/USGS", "page": "https://images.nasa.gov/details/PIA00422" }
+    }
+  ]
+}

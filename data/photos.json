@@ -1,0 +1,134 @@
+{
+  "note": "Подборка снимков, которую правят вручную. Первый снимок каждой планеты показывается в галерее крупно. image — файл снимка, thumb — уменьшенная версия (необязательно), page — официальная страница снимка, credit — автор, как его указывает источник.",
+  "items": [
+    {
+      "tag": "moon",
+      "title": "Земля заходит над кратером Ом",
+      "text": "Земля опускается к лунному горизонту над кратером Ом.",
+      "image": "https://images-assets.nasa.gov/image/art002e009289/art002e009289~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009289/art002e009289~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    },
+    {
+      "tag": "moon",
+      "title": "Ближняя сторона Луны",
+      "text": "Вся видимая с Земли сторона Луны глазами экипажа «Артемиды-2».",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/04/art002e009057orig.jpg?w=1600",
+      "thumb": "https://www.nasa.gov/wp-content/uploads/2026/04/art002e009057orig.jpg?w=900",
+      "page": "https://www.nasa.gov/image-article/the-near-side-of-the-moon/",
+      "credit": "NASA, Artemis II, 4 апреля 2026"
+    },
+    {
+      "tag": "mars",
+      "title": "Марс и Долина Маринер",
+      "text": "Планета целиком: на ней выделяется система каньонов Долины Маринер. Цвета усилены.",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/6/6453_mars-globe-valles-marineris-enhanced-full2.jpg?w=1024&h=1024&fit=clip",
+      "page": "https://science.nasa.gov/resource/valles-marineris-the-grand-canyon-of-mars/",
+      "credit": "NASA/JPL-Caltech"
+    },
+    {
+      "tag": "moon",
+      "title": "Затмение с борта «Ориона»",
+      "text": "Луна закрывает Солнце. В описании NASA среди деталей кадра отмечены Сатурн и Марс.",
+      "image": "https://images-assets.nasa.gov/image/art002e009571/art002e009571~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009571/art002e009571~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    },
+    {
+      "tag": "mars",
+      "title": "Горизонт Марса по кругу",
+      "text": "Круглая версия селфи Curiosity у Buckskin: горизонт изгибается по краю кадра.",
+      "image": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA19806.jpg",
+      "page": "https://www.jpl.nasa.gov/images/pia19806-round-horizon-version-of-curiositys-low-angle-selfie-at-buckskin/",
+      "credit": "NASA/JPL-Caltech/MSSS, 2015"
+    },
+    {
+      "tag": "mars",
+      "title": "Полушарие с Долиной Маринер",
+      "text": "Мозаика снимков: огромный каньон тянется через экватор Марса.",
+      "image": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00003.jpg",
+      "page": "https://www.jpl.nasa.gov/images/pia00003-valles-marineris-hemisphere/",
+      "credit": "NASA/JPL/USGS"
+    },
+    {
+      "tag": "moon",
+      "title": "Восход Земли",
+      "text": "Земля над лунным горизонтом, как её видят из окна «Ориона».",
+      "image": "https://images-assets.nasa.gov/image/art002e009280b/art002e009280b~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009280b/art002e009280b~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    },
+    {
+      "tag": "mars",
+      "title": "Гора Шарп «фотобомбит» Curiosity",
+      "text": "Марсоход на фоне горы Шарп, к склонам которой он поднимается.",
+      "image": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA22207.jpg",
+      "page": "https://www.jpl.nasa.gov/images/pia22207-mount-sharp-photobombs-curiosity/",
+      "credit": "NASA/JPL-Caltech/MSSS, 2018"
+    },
+    {
+      "tag": "moon",
+      "title": "Полное затмение",
+      "text": "Диск Луны закрыл Солнце, вокруг видна корона.",
+      "image": "https://images-assets.nasa.gov/image/art002e009301/art002e009301~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009301/art002e009301~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    },
+    {
+      "tag": "mars",
+      "title": "Автопортрет Curiosity у Рокнеста",
+      "text": "Широкий автопортрет марсохода, собранный из множества кадров.",
+      "image": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA16457.jpg",
+      "page": "https://www.jpl.nasa.gov/images/pia16457-curiosity-self-portrait-wide-view/",
+      "credit": "NASA/JPL-Caltech/MSSS, 2012"
+    },
+    {
+      "tag": "moon",
+      "title": "Земля выглядывает из-за края",
+      "text": "Земля показалась у лунного лимба.",
+      "image": "https://images-assets.nasa.gov/image/art002e009286/art002e009286~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009286/art002e009286~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    },
+    {
+      "tag": "mars",
+      "title": "Долина Маринер глазами Viking",
+      "text": "Каньон длиной около 4000 км по снимкам орбитальных аппаратов Viking.",
+      "image": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00422.jpg",
+      "page": "https://www.jpl.nasa.gov/images/pia00422-valles-marineris/",
+      "credit": "NASA/JPL"
+    },
+    {
+      "tag": "moon",
+      "title": "Тени в кратере Вавилов",
+      "text": "Длинные тени подчёркивают рельеф кратера у терминатора.",
+      "image": "https://images-assets.nasa.gov/image/art002e009282/art002e009282~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009282/art002e009282~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    },
+    {
+      "tag": "moon",
+      "title": "Кадр затмения с Венерой",
+      "text": "Рядом с Луной видна Венера, а внизу кадра — Море Кризисов.",
+      "image": "https://images-assets.nasa.gov/image/art002e009298/art002e009298~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009298/art002e009298~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    },
+    {
+      "tag": "moon",
+      "title": "Край бассейна Южный полюс — Эйткен",
+      "text": "Один из крупнейших ударных бассейнов Солнечной системы.",
+      "image": "https://images-assets.nasa.gov/image/art002e009283/art002e009283~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009283/art002e009283~medium.jpg",
+      "page": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/",
+      "credit": "NASA, Artemis II, 6 апреля 2026"
+    }
+  ]
+}

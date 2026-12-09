@@ -1,0 +1,373 @@
+{
+  "updated": "2026-12-09",
+  "note": "Аппараты, которые сейчас работают на Луне, на Марсе и рядом с ними. Список правят вручную. Поля: tag (moon|mars), where (surface — на поверхности, orbit — на орбите, transit — в пути, ended — недавно завершил работу), name, kind, org, country, place (необязательно), since (дата прибытия; для transit — дата запуска), until (только для ended), arrival (только для transit), count (сколько аппаратов в записи, по умолчанию 1), status (ok — работает, limited — с ограничениями, unclear — состояние неизвестно), statusText (подпись на плашке), text, link ({title, url}), globe (необязательно: планета и название места из data/places.json через двоеточие, например «mars:Perseverance»; тогда у записи появляется кнопка «Показать на шаре»).",
+  "notes": {
+    "moon": "Посадки, намеченные на 2026 год, перенесены на 2027-й: китайская Chang'e-7 и частные Blue Ghost Mission 2 и IM-3.",
+    "mars": "За 2026 год у Марса стало на два аппарата меньше: MAVEN признан потерянным, Mars Odyssey завершил работу. Из пяти спутников, которые ретранслировали данные марсоходов, осталось три: MRO, Trace Gas Orbiter и Mars Express."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia: список действующих межпланетных аппаратов",
+      "url": "https://en.wikipedia.org/wiki/List_of_active_Solar_System_probes"
+    },
+    {
+      "title": "NASA: Mars Odyssey завершил работу, Perseverance вернулся к науке",
+      "url": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/"
+    },
+    {
+      "title": "SpaceNews: запуск Chang'e-7 отложен",
+      "url": "https://spacenews.com/china-delays-change-7-lunar-south-pole-landing-mission-launch/"
+    }
+  ],
+  "items": [
+    {
+      "tag": "mars",
+      "where": "surface",
+      "name": "Perseverance",
+      "kind": "марсоход",
+      "org": "NASA",
+      "country": "США",
+      "place": "кратер Езеро",
+      "since": "2021-02-18",
+      "status": "limited",
+      "statusText": "С ограничениями",
+      "text": "Ищет следы древней жизни и собирает образцы породы. 30 октября 2026 года основная радиостанция перестала отвечать бортовому компьютеру, и науку приостановили. С 1 декабря ровер снова работает через запасную радиостанцию: она выдаёт половину мощности и передаёт 70–80% обычного объёма данных.",
+      "link": {
+        "title": "NASA, 8 декабря 2026",
+        "url": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/"
+      },
+      "globe": "mars:Perseverance"
+    },
+    {
+      "tag": "mars",
+      "where": "surface",
+      "name": "Curiosity",
+      "kind": "марсоход",
+      "org": "NASA",
+      "country": "США",
+      "place": "кратер Гейл",
+      "since": "2012-08-06",
+      "status": "ok",
+      "text": "Поднимается по склону горы Шарп и выясняет, была ли планета пригодна для жизни. Новые кадры приходят почти каждый день.",
+      "link": {
+        "title": "NASA: миссия Curiosity",
+        "url": "https://science.nasa.gov/mission/msl-curiosity/"
+      },
+      "globe": "mars:Curiosity"
+    },
+    {
+      "tag": "mars",
+      "where": "orbit",
+      "name": "Mars Express",
+      "kind": "орбитальный аппарат",
+      "org": "ESA",
+      "country": "Европа",
+      "since": "2003-12-25",
+      "status": "ok",
+      "text": "Старейший из работающих аппаратов у Марса. Снимает поверхность, ищет подповерхностный лёд радаром и ретранслирует данные марсоходов.",
+      "link": {
+        "title": "ESA: снимок Mars Express, ноябрь 2026",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/mars-express/in-the-shadow-of-volcanic-giants"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "orbit",
+      "name": "Mars Reconnaissance Orbiter",
+      "kind": "орбитальный аппарат",
+      "org": "NASA",
+      "country": "США",
+      "since": "2006-03-10",
+      "status": "ok",
+      "text": "Снимает поверхность камерой HiRISE с разрешением около 30 см на пиксель и ретранслирует данные марсоходов на Землю.",
+      "link": {
+        "title": "NASA: миссия MRO",
+        "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "orbit",
+      "name": "Trace Gas Orbiter",
+      "kind": "орбитальный аппарат",
+      "org": "ESA и Роскосмос",
+      "country": "Европа и Россия",
+      "since": "2016-10-19",
+      "status": "ok",
+      "text": "Изучает метан и другие редкие газы в атмосфере и ретранслирует данные марсоходов.",
+      "link": {
+        "title": "Wikipedia: Trace Gas Orbiter",
+        "url": "https://en.wikipedia.org/wiki/Trace_Gas_Orbiter"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "orbit",
+      "name": "Hope («Аль-Амаль»)",
+      "kind": "орбитальный аппарат",
+      "org": "Космическое агентство ОАЭ",
+      "country": "ОАЭ",
+      "since": "2021-02-09",
+      "status": "ok",
+      "text": "Следит за погодой и верхними слоями атмосферы. В феврале 2026 года миссию продлили до 2028 года.",
+      "link": {
+        "title": "The National: миссию продлили до 2028 года",
+        "url": "https://www.thenationalnews.com/news/uae/2026/02/17/uae-extends-hope-probes-mars-mission-to-2028/"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "orbit",
+      "name": "Tianwen-1",
+      "kind": "орбитальный аппарат",
+      "org": "CNSA",
+      "country": "Китай",
+      "since": "2021-02-10",
+      "status": "ok",
+      "text": "Картографирует планету с орбиты. По сообщениям, в мае 2026 года CNSA подтверждало, что аппарат работает штатно. Его марсоход «Чжужун» молчит с мая 2022 года.",
+      "link": {
+        "title": "Wikipedia: Tianwen-1",
+        "url": "https://en.wikipedia.org/wiki/Tianwen-1"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "transit",
+      "name": "ESCAPADE",
+      "kind": "два орбитальных аппарата",
+      "org": "NASA",
+      "country": "США",
+      "since": "2025-11-13",
+      "arrival": "сентябрь 2027",
+      "count": 2,
+      "status": "ok",
+      "text": "Близнецы Blue и Gold будут изучать, как солнечный ветер сдувает атмосферу Марса. 7 и 9 ноября 2026 года они пролетели мимо Земли, включили двигатели и ушли к Марсу.",
+      "link": {
+        "title": "NASA: ESCAPADE на пути к Марсу",
+        "url": "https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "transit",
+      "name": "MMX",
+      "kind": "аппарат для доставки грунта",
+      "org": "JAXA",
+      "country": "Япония",
+      "since": "2026-10-19",
+      "arrival": "август 2027",
+      "status": "ok",
+      "text": "Летит к Фобосу, спутнику Марса. Должен высадить на него небольшой ровер Idefix, взять грунт и привезти его на Землю.",
+      "link": {
+        "title": "JAXA: миссия MMX",
+        "url": "https://www.mmx.jaxa.jp/en/"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "ended",
+      "name": "Mars Odyssey",
+      "kind": "орбитальный аппарат",
+      "org": "NASA",
+      "country": "США",
+      "since": "2001-10-24",
+      "until": "2026-12-07",
+      "status": "ok",
+      "text": "Проработал у Марса 25 лет: дольше, чем любой другой аппарат у чужой планеты. В ноябре 2026 года отказал маховик системы ориентации, топливо почти закончилось, и 7 декабря на борт отправили команды завершения миссии.",
+      "link": {
+        "title": "NASA, 8 декабря 2026",
+        "url": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/"
+      }
+    },
+    {
+      "tag": "mars",
+      "where": "ended",
+      "name": "MAVEN",
+      "kind": "орбитальный аппарат",
+      "org": "NASA",
+      "country": "США",
+      "since": "2014-09-22",
+      "until": "2025-12-06",
+      "status": "ok",
+      "text": "Изучал, как Марс теряет атмосферу, и ретранслировал данные марсоходов. Связь пропала в декабре 2025 года. 3 июня 2026 года NASA признало аппарат потерянным: он начал вращаться, и батареи разрядились.",
+      "link": {
+        "title": "NASA: миссия MAVEN",
+        "url": "https://science.nasa.gov/mission/maven/"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "surface",
+      "name": "Chang'e-4",
+      "kind": "посадочная платформа",
+      "org": "CNSA",
+      "country": "Китай",
+      "place": "обратная сторона, кратер Фон Карман",
+      "since": "2019-01-03",
+      "status": "ok",
+      "text": "Первый аппарат, севший на обратную сторону Луны. По данным Planetary Society, платформа продолжает научные измерения.",
+      "link": {
+        "title": "Planetary Society: Chang'e-4",
+        "url": "https://www.planetary.org/space-missions/change-4"
+      },
+      "globe": "moon:Chang'e-4"
+    },
+    {
+      "tag": "moon",
+      "where": "surface",
+      "name": "Yutu-2",
+      "kind": "луноход",
+      "org": "CNSA",
+      "country": "Китай",
+      "place": "обратная сторона, кратер Фон Карман",
+      "since": "2019-01-03",
+      "status": "unclear",
+      "statusText": "Состояние неясно",
+      "text": "Рекордсмен среди луноходов по времени работы. С марта 2024 года почти не двигается, а официальных сообщений о его состоянии не было с сентября 2024 года.",
+      "link": {
+        "title": "Planetary Society: Chang'e-4 и Yutu-2",
+        "url": "https://www.planetary.org/space-missions/change-4"
+      },
+      "globe": "moon:Chang'e-4"
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "Lunar Reconnaissance Orbiter",
+      "kind": "орбитальный аппарат",
+      "org": "NASA",
+      "country": "США",
+      "since": "2009-06-23",
+      "status": "ok",
+      "text": "Снимает Луну с разрешением до полуметра на пиксель и помогает выбирать места посадки для Artemis. Идёт шестая продлённая миссия, рассчитанная до сентября 2028 года.",
+      "link": {
+        "title": "NASA: миссия LRO",
+        "url": "https://science.nasa.gov/mission/lro/"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "ARTEMIS P1 и P2",
+      "kind": "два орбитальных аппарата",
+      "org": "NASA",
+      "country": "США",
+      "since": "2011-07-17",
+      "count": 2,
+      "status": "ok",
+      "text": "Два аппарата изучают, как солнечный ветер действует на Луну. С пилотируемой программой Artemis их связывает только название.",
+      "link": {
+        "title": "NASA: THEMIS-ARTEMIS",
+        "url": "https://science.nasa.gov/mission/themis-artemis/"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "Chandrayaan-2",
+      "kind": "орбитальный аппарат",
+      "org": "ISRO",
+      "country": "Индия",
+      "since": "2019-08-20",
+      "status": "ok",
+      "text": "Орбитальный модуль индийской миссии: картографирует поверхность и ищет водяной лёд у полюсов.",
+      "link": {
+        "title": "ISRO: Chandrayaan-2",
+        "url": "https://www.isro.gov.in/Chandrayaan2.html"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "Danuri",
+      "kind": "орбитальный аппарат",
+      "org": "KARI",
+      "country": "Южная Корея",
+      "since": "2022-12-16",
+      "status": "ok",
+      "text": "Первый лунный аппарат Южной Кореи. Миссию продлили до конца 2027 года, после этого аппарат собираются направить на поверхность.",
+      "link": {
+        "title": "The Korea Herald: миссия продлена до 2027 года",
+        "url": "https://www.koreaherald.com/article/10416318"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "CAPSTONE",
+      "kind": "кубсат",
+      "org": "Advanced Space",
+      "country": "США",
+      "since": "2022-11-14",
+      "status": "limited",
+      "statusText": "Только испытания",
+      "text": "Кубсат размером с микроволновку на сильно вытянутой орбите вокруг Луны. Программа NASA на нём завершилась летом 2026 года, но владелец, компания Advanced Space, продолжает использовать его для испытаний.",
+      "link": {
+        "title": "NASA: миссия CAPSTONE",
+        "url": "https://www.nasa.gov/mission/capstone/"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "Queqiao-1",
+      "kind": "спутник-ретранслятор",
+      "org": "CNSA",
+      "country": "Китай",
+      "since": "2018-06-14",
+      "status": "ok",
+      "text": "Висит за Луной, в точке Лагранжа L2, и передаёт на Землю сигнал с обратной стороны.",
+      "link": {
+        "title": "Wikipedia: Queqiao",
+        "url": "https://en.wikipedia.org/wiki/Queqiao_relay_satellite"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "Queqiao-2",
+      "kind": "спутник-ретранслятор",
+      "org": "CNSA",
+      "country": "Китай",
+      "since": "2024-03-24",
+      "status": "ok",
+      "text": "Ретранслятор нового поколения для китайских миссий на обратной стороне и у южного полюса.",
+      "link": {
+        "title": "Wikipedia: Queqiao-2",
+        "url": "https://en.wikipedia.org/wiki/Queqiao-2"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "Tiandu-1 и Tiandu-2",
+      "kind": "два экспериментальных спутника",
+      "org": "Лаборатория исследований дальнего космоса",
+      "country": "Китай",
+      "since": "2024-03-24",
+      "count": 2,
+      "status": "ok",
+      "text": "Испытывают технологии будущей лунной сети связи и навигации.",
+      "link": {
+        "title": "Wikipedia: Tiandu-1",
+        "url": "https://en.wikipedia.org/wiki/Tiandu-1"
+      }
+    },
+    {
+      "tag": "moon",
+      "where": "orbit",
+      "name": "DRO-A и DRO-B",
+      "kind": "два экспериментальных спутника",
+      "org": "Академия наук Китая",
+      "country": "Китай",
+      "since": "2024-08-20",
+      "count": 2,
+      "status": "ok",
+      "text": "Испытывают связь и навигацию на дальней ретроградной орбите вокруг Луны.",
+      "link": {
+        "title": "Wikipedia: список действующих аппаратов",
+        "url": "https://en.wikipedia.org/wiki/List_of_active_Solar_System_probes"
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "updated": "2026-12-09T08:52:45.947Z",
+  "items": [
+    {
+      "tag": "mars",
+      "title": "Perseverance, сол 2060: Navcam",
+      "text": "Сырой кадр с марсохода, без обработки и цветокоррекции.",
+      "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02060/ids/edr/browse/ncam/NLF_2060_0849823498_930ECM_N0930226NCAM13060_01_195J01_1200.jpg",
+      "thumb": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02060/ids/edr/browse/ncam/NLF_2060_0849823498_930ECM_N0930226NCAM13060_01_195J01_800.jpg",
+      "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NLF_2060_0849823498_930ECM_N0930226NCAM13060_01_195J",
+      "credit": "NASA/JPL-Caltech",
+      "date": "2026-12-06"
+    },
+    {
+      "tag": "mars",
+      "title": "Perseverance, сол 2057: Navcam",
+      "text": "Сырой кадр с марсохода, без обработки и цветокоррекции.",
+      "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/ncam/NLF_2057_0849551359_488ECM_N0930000NCAM00709_01_090J01_1200.jpg",
+      "thumb": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/ncam/NLF_2057_0849551359_488ECM_N0930000NCAM00709_01_090J01_800.jpg",
+      "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NLF_2057_0849551359_488ECM_N0930000NCAM00709_01_090J",
+      "credit": "NASA/JPL-Caltech",
+      "date": "2026-12-03"
+    },
+    {
+      "tag": "mars",
+      "title": "Perseverance, сол 2031: Mastcam-Z",
+      "text": "Сырой кадр с марсохода, без обработки и цветокоррекции.",
+      "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02031/ids/edr/browse/zcam/ZL6_2031_0847238145_973ECM_N0930000ZCAM04502_1100LMJ01_1200.jpg",
+      "thumb": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02031/ids/edr/browse/zcam/ZL6_2031_0847238145_973ECM_N0930000ZCAM04502_1100LMJ01_800.jpg",
+      "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL6_2031_0847238145_973ECM_N0930000ZCAM04502_1100LMJ",
+      "credit": "NASA/JPL-Caltech/ASU",
+      "date": "2026-11-06"
+    },
+    {
+      "tag": "mars",
+      "title": "Perseverance, сол 2024: Mastcam-Z",
+      "text": "Сырой кадр с марсохода, без обработки и цветокоррекции.",
+      "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02024/ids/edr/browse/zcam/ZL0_2024_0846621824_145ECM_N0930000ZCAM10058_1100LMJ01_1200.jpg",
+      "thumb": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02024/ids/edr/browse/zcam/ZL0_2024_0846621824_145ECM_N0930000ZCAM10058_1100LMJ01_800.jpg",
+      "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_2024_0846621824_145ECM_N0930000ZCAM10058_1100LMJ",
+      "credit": "NASA/JPL-Caltech/ASU",
+      "date": "2026-10-30"
+    },
+    {
+      "tag": "moon",
+      "title": "Artemis II Crew Annotating Color Hues on the Moon",
+      "text": "art002e009402 (April 7, 2025) A screenshot from an Artemis II crew member’s tablet from observations taken on April 6, 2026, with hand-written notes added atop a visualization of the Moon. On the…",
+      "image": "https://images-assets.nasa.gov/image/art002e009402-cropped/art002e009402-cropped~orig.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009402-cropped/art002e009402-cropped~small.jpg",
+      "page": "https://images.nasa.gov/details/art002e009402-cropped",
+      "credit": "NASA / JSC",
+      "date": "2026-04-07"
+    },
+    {
+      "tag": "moon",
+      "title": "Artemis II Crew Annotating a “Pulsating” Streamer",
+      "text": "art002e009463 (April 7, 2026) – During the Artemis II lunar flyby, crew member Jeremy Hansen annotated this view to document a streamer that appeared to “pulsate” as the Sun moved behind the Moon…",
+      "image": "https://images-assets.nasa.gov/image/art002e009463-cropped/art002e009463-cropped~orig.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009463-cropped/art002e009463-cropped~medium.jpg",
+      "page": "https://images.nasa.gov/details/art002e009463-cropped",
+      "credit": "NASA / JSC",
+      "date": "2026-04-07"
+    },
+    {
+      "tag": "moon",
+      "title": "Bright Features Along the Lunar Limb",
+      "text": "art002e009506 (April 6, 2026) – The Artemis II crew observed bright, curved features near the Moon’s limb during their lunar flyby. In an in-flight annotation, Artemis II commander Reid Wiseman…",
+      "image": "https://images-assets.nasa.gov/image/art002e009506-cropped/art002e009506-cropped~orig.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e009506-cropped/art002e009506-cropped~small.jpg",
+      "page": "https://images.nasa.gov/details/art002e009506-cropped",
+      "credit": "NASA / JSC",
+      "date": "2026-04-07"
+    },
+    {
+      "tag": "moon",
+      "title": "Crescent Moon Ahead of Flyby",
+      "text": "art002e019570 (April 7, 2026) – On flight day seven, following their lunar flyby, the Artemis II crew captured this view of a delicate crescent Moon on their journey back to Earth. Along the…",
+      "image": "https://images-assets.nasa.gov/image/art002e019570/art002e019570~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e019570/art002e019570~medium.jpg",
+      "page": "https://images.nasa.gov/details/art002e019570",
+      "credit": "NASA",
+      "date": "2026-04-07"
+    },
+    {
+      "tag": "moon",
+      "title": "Solar Eclipse During Artemis II",
+      "text": "art002e016324 (April 6, 2026) - The solar eclipse captured from a camera mounted on one of the Orion spacecraft’s solar array wings during the Artemis II crew’s flyby of the Moon’s far side. The…",
+      "image": "https://images-assets.nasa.gov/image/art002e016324/art002e016324~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/art002e016324/art002e016324~medium.jpg",
+      "page": "https://images.nasa.gov/details/art002e016324",
+      "credit": "NASA",
+      "date": "2026-04-07"
+    },
+    {
+      "tag": "mars",
+      "title": "Curiosity's ChemCam Views Summit and Cliffs Beyond Gale Crater",
+      "text": "NASA's Curiosity Mars rover captured this view of a mountain nearly 57 miles (91 kilometers) away and outside of Gale Crater, where Curiosity landed in 2012. The rover is currently in the foothills…",
+      "image": "https://images-assets.nasa.gov/image/PIA26638/PIA26638~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/PIA26638/PIA26638~medium.jpg",
+      "page": "https://images.nasa.gov/details/PIA26638",
+      "credit": "NASA/JPL-Caltech/LANL/CNES/CNRS/IRAP/IAS/LPG",
+      "date": "2025-09-17"
+    },
+    {
+      "tag": "mars",
+      "title": "Curiosity Views Gale Crater's Rim, Homing in on Ancient River Channel",
+      "text": "NASA's Curiosity Mars rover captured this panorama under exceptionally clear conditions of Gale Crater's northern rim on Aug. 25, 2025, the 4,640th Martian day, or sol, of the mission. Dust in the…",
+      "image": "https://images-assets.nasa.gov/image/PIA26671/PIA26671~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/PIA26671/PIA26671~medium.jpg",
+      "page": "https://images.nasa.gov/details/PIA26671",
+      "credit": "NASA/JPL-Caltech/MSSS",
+      "date": "2025-09-17"
+    },
+    {
+      "tag": "mars",
+      "title": "Curiosity's ChemCam Views Ancient River Channel Peace Vallis",
+      "text": "NASA's Curiosity Mars rover used its ChemCam instrument to capture Peace Vallis, an ancient river channel descending Gale Crater's rim, on Sept. 1, 2025 (the 4,647th Martian day, or sol, of the…",
+      "image": "https://images-assets.nasa.gov/image/PIA26637/PIA26637~large.jpg",
+      "thumb": "https://images-assets.nasa.gov/image/PIA26637/PIA26637~medium.jpg",
+      "page": "https://images.nasa.gov/details/PIA26637",
+      "credit": "NASA/JPL-Caltech/LANL/CNES/CNRS/IRAP/IAS/LPG",
+      "date": "2025-09-17"
+    }
+  ]
+}

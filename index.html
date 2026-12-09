@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Люди на Луне и Марсе</title>
+<meta name="description" content="Где сейчас Луна и Марс, хроника миссий, официальные фотографии и свежие новости из открытых источников.">
+<meta name="theme-color" content="#070c14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Люди на Луне и Марсе">
+<meta property="og:description" content="Где сейчас Луна и Марс, хроника миссий, официальные фотографии и свежие новости.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+// Тема применяется до первой отрисовки, чтобы страница не мигала.
+try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#now">К содержанию</a>
+
+<header class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="hw">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Данные из открытых источников</p>
+      <h1>Люди на&nbsp;Луне и&nbsp;Марсе</h1>
+      <p class="sub">Где мы сейчас, что мешает и за чем следить. Положение Земли, Луны и Марса считается в реальном времени.</p>
+      <div class="cta">
+        <a class="btn" href="#now">Что происходит сейчас</a>
+        <a class="btn ghost" href="#timeline">Хроника миссий</a>
+      </div>
+      <p class="hmeta" id="hmeta">&nbsp;</p>
+    </div>
+    <div class="scene" id="scene">
+      <div class="orbs">
+        <div class="orb earth" data-body="earth">
+          <div class="globe"><canvas tabindex="0" role="img" aria-label="Земля: объёмная модель. Потяните мышкой или нажимайте стрелки, чтобы повернуть"></canvas></div>
+          <button class="cap" type="button" data-go="now" title="К разделу «Прямо сейчас»">
+            <span class="name">Земля</span>
+            <small class="live-num" id="h-earth">около 150 млн км</small>
+            <small>до Солнца</small>
+          </button>
+        </div>
+        <div class="orb moon" data-body="moon">
+          <div class="globe"><canvas tabindex="0" role="img" aria-label="Луна: объёмная модель. Потяните мышкой или нажимайте стрелки, чтобы повернуть"></canvas></div>
+          <button class="cap" type="button" data-f="moon" title="Показать только Луну в хронике и галерее">
+            <span class="name">Луна</span>
+            <small class="live-num" id="h-moon">около 384 400 км</small>
+            <small>3 суток пути</small>
+          </button>
+        </div>
+        <div class="orb mars" data-body="mars">
+          <div class="globe"><canvas tabindex="0" role="img" aria-label="Марс: объёмная модель. Потяните мышкой или нажимайте стрелки, чтобы повернуть"></canvas></div>
+          <button class="cap" type="button" data-f="mars" title="Показать только Марс в хронике и галерее">
+            <span class="name">Марс</span>
+            <small class="live-num" id="h-mars">от 55 до 400 млн км</small>
+            <small>7–9 месяцев пути</small>
+          </button>
+        </div>
+      </div>
+      <div class="scene-ctl" id="scene-ctl">
+        <div class="seg" role="group" aria-label="Как показывать планеты">
+          <button type="button" id="g-spin" aria-pressed="true" title="Сутки пролетают за 100 секунд">Вращение</button>
+          <button type="button" id="g-live" aria-pressed="false" title="Планеты повёрнуты к Солнцу так же, как в эту минуту">Сейчас</button>
+        </div>
+        <div class="scene-btns">
+          <button class="btn sm ghost" type="button" id="g-open">Рассмотреть вблизи</button>
+          <button class="btn sm ghost" type="button" id="g-time" title="Посмотреть на планеты в любой момент: например, в минуту посадки «Аполлона-11»">Машина времени</button>
+        </div>
+        <p class="scene-hint" id="g-hint">Потяните любую планету, чтобы повернуть её.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<dialog id="search" aria-label="Поиск по сайту">
+  <div class="sr-top">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <input id="sr-in" type="text" role="combobox" aria-expanded="true" aria-controls="sr-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Что найти: Artemis, Curiosity, радиация…" aria-label="Поиск по сайту">
+    <button class="sr-x" id="sr-x" type="button" aria-label="Закрыть поиск">Esc</button>
+  </div>
+  <ul id="sr-list" role="listbox" aria-label="Результаты поиска"></ul>
+  <p class="sr-foot" id="sr-foot" aria-live="polite"></p>
+</dialog>
+
+<dialog id="pv" aria-label="Осмотр планеты">
+  <button class="lbx" type="button" id="pv-close" aria-label="Закрыть">×</button>
+  <div class="pv-left">
+  <div class="pv-stage">
+    <canvas id="pv-canvas" tabindex="0" role="img" aria-label="Объёмная модель планеты. Потяните мышкой или нажимайте стрелки, чтобы повернуть; плюс и минус приближают и отдаляют"></canvas>
+    <svg class="pv-routes" id="pv-routes" aria-hidden="true"></svg>
+    <div class="pv-marks" id="pv-marks"></div>
+    <p class="pv-tip" id="pv-tip" hidden></p>
+    <div class="pv-zoom" role="group" aria-label="Приближение">
+      <button type="button" id="pv-zin" aria-label="Приблизить" title="Приблизить (+)">+</button>
+      <button type="button" id="pv-zout" aria-label="Отдалить" title="Отдалить (−)">−</button>
+      <button type="button" id="pv-zreset" aria-label="Показать планету целиком" title="Планета целиком (0)">⟲</button>
+      <span id="pv-zlabel"></span>
+    </div>
+    <div class="pv-scale" id="pv-scale" aria-hidden="true"><i></i><span></span></div>
+    <p class="pv-detail" id="pv-detail" aria-live="polite"></p>
+  </div>
+  <div class="pv-time" id="pv-time" role="group" aria-label="Машина времени">
+    <div class="pv-t-top">
+      <p class="pv-t-when"><b id="pv-t-date">Сейчас</b><span id="pv-t-sub"></span></p>
+      <button class="btn sm" type="button" id="pv-t-now" hidden>Вернуться в сейчас</button>
+    </div>
+    <div class="pv-t-ctl">
+      <button type="button" data-step="-86400000" title="На сутки назад" aria-label="На сутки назад">−1 сут</button>
+      <button type="button" data-step="-3600000" title="На час назад" aria-label="На час назад">−1 ч</button>
+      <button type="button" class="play" id="pv-t-play" aria-pressed="false" aria-label="Запустить время" title="Запустить или остановить время"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg></button>
+      <button type="button" data-step="3600000" title="На час вперёд" aria-label="На час вперёд">+1 ч</button>
+      <button type="button" data-step="86400000" title="На сутки вперёд" aria-label="На сутки вперёд">+1 сут</button>
+      <select id="pv-t-rate" aria-label="Скорость времени" title="С какой скоростью идёт время, когда оно запущено">
+        <option value="1">как в жизни</option>
+        <option value="60">минута за секунду</option>
+        <option value="3600" selected>час за секунду</option>
+        <option value="86400">сутки за секунду</option>
+      </select>
+      <input type="datetime-local" id="pv-t-input" aria-label="Перейти к дате и времени (по вашим часам)" title="Перейти к дате и времени (по вашим часам)" min="1900-01-01T00:00" max="2100-12-31T23:59">
+    </div>
+    <div class="pv-moments" id="pv-moments" role="group" aria-label="Моменты истории"></div>
+  </div>
+  </div>
+  <div class="pv-side">
+    <div class="seg" id="pv-tabs" role="group" aria-label="Выбор планеты">
+      <button type="button" data-body="earth">Земля</button>
+      <button type="button" data-body="moon">Луна</button>
+      <button type="button" data-body="mars">Марс</button>
+    </div>
+    <div id="pv-overview">
+      <h3 id="pv-title">Земля</h3>
+      <p id="pv-text"></p>
+      <ul class="pv-facts" id="pv-facts"></ul>
+      <div class="pv-places" id="pv-places" role="group" aria-label="Места на планете"></div>
+    </div>
+    <article id="pv-place" hidden>
+      <button class="btn sm ghost" type="button" id="pv-back">← Вся планета</button>
+      <figure id="pv-fig"><img id="pv-img" alt=""><figcaption id="pv-cap"></figcaption></figure>
+      <h3 id="pv-ptitle"></h3>
+      <p id="pv-ptext"></p>
+      <p class="pv-now" id="pv-pnow" aria-live="polite"></p>
+      <p class="dim" id="pv-pmeta"></p>
+      <button class="btn sm ghost" type="button" id="pv-route" hidden>Показать маршрут</button>
+    </article>
+    <div class="pv-opts">
+      <div class="seg" id="pv-light" role="group" aria-label="Освещение">
+        <button type="button" data-full="0">Настоящий свет</button>
+        <button type="button" data-full="1">Осветить всё</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="pv-labels" checked> подписи мест</label>
+      <label class="chk" id="pv-clouds-l"><input type="checkbox" id="pv-clouds" checked> облака</label>
+    </div>
+    <p class="dim">Под планетой машина времени: выберите момент истории, любую дату с 1900 по 2100 год или запустите время. Колёсико мыши, щипок двумя пальцами или двойной щелчок приближают: вблизи подгружается подробный снимок. Тяните планету, чтобы повернуть.</p>
+  </div>
+</dialog>
+
+<nav class="nav" aria-label="Разделы">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="В начало страницы"><span class="logo" aria-hidden="true"></span>Луна · Марс</a>
+    <div class="links" id="nav"></div>
+    <button class="find" id="find" type="button" aria-label="Поиск по сайту" title="Поиск по сайту">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Поиск</span><kbd>Ctrl K</kbd>
+    </button>
+    <button class="theme" id="theme" type="button" aria-label="Переключить светлую и тёмную тему">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a.6.6 0 0 0-.8-.6A9.5 9.5 0 1 0 20.6 15.3a.6.6 0 0 0-.6-.8Z"/><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke-width="2" stroke-linecap="round"/></g></svg>
+    </button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</nav>
+
+<main>
+
+<section class="brief" aria-label="Коротко о главном">
+  <div class="whatsnew" id="whatsnew" hidden>
+    <span class="newb">Новое</span>
+    <span id="wn-text">С вашего прошлого визита:</span>
+    <span class="wn-links" id="wn-links"></span>
+    <button class="linkbtn plain" id="wn-ok" type="button">Отметить прочитанным</button>
+  </div>
+  <div class="brief-grid">
+    <a class="bf" href="#timeline" data-t="moon"><span class="bf-k">Дальше по плану</span><b id="bf-next">…</b><span class="bf-s" id="bf-next2">&nbsp;</span></a>
+    <a class="bf" href="#launches" data-t="tech"><span class="bf-k">Ближайший запуск</span><b id="bf-launch">…</b><span class="bf-s" id="bf-launch2">&nbsp;</span></a>
+    <a class="bf" href="#fleet" data-t="mars"><span class="bf-k">Работают сейчас</span><b id="bf-fleet">…</b><span class="bf-s" id="bf-fleet2">&nbsp;</span></a>
+    <a class="bf" href="#news" data-t="earth"><span class="bf-k">Свежая новость</span><b id="bf-news">…</b><span class="bf-s" id="bf-news2">&nbsp;</span></a>
+  </div>
+</section>
+
+<section id="now" data-nav="Сейчас">
+  <header class="sh">
+    <p class="kicker"><span class="pulse" aria-hidden="true"></span>Обновляется каждую секунду</p>
+    <h2>Прямо сейчас</h2>
+    <p class="lede">Расстояния, задержка сигнала, фаза Луны, время на Марсе и точка, над которой Солнце в зените, считаются в вашем браузере по формулам небесной механики. Расчёты сверены с эфемеридами NASA JPL.</p>
+  </header>
+  <div class="now">
+    <article class="card live" data-t="earth">
+      <div class="live-head">
+        <span class="mini-earth" aria-hidden="true"></span>
+        <div>
+          <h3>Земля</h3>
+          <p class="big clock" id="e-clock">…</p>
+          <p class="dim">всемирное время (UTC)</p>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>Расстояние до Солнца</dt><dd id="e-dist">…</dd><dd class="sub" id="e-light">&nbsp;</dd></div>
+        <div><dt>Скорость по орбите</dt><dd id="e-speed">…</dd><dd class="sub" id="e-speed2">&nbsp;</dd></div>
+        <div><dt>Солнце в зените над</dt><dd id="e-sub">…</dd><dd class="sub" id="e-sub2">&nbsp;</dd></div>
+        <div><dt>Сезон</dt><dd id="e-season">…</dd><dd class="sub" id="e-turn">&nbsp;</dd></div>
+        <div><dt id="e-apsis-l">Ближайший перигелий</dt><dd id="e-apsis">…</dd><dd class="sub" id="e-apsis2">&nbsp;</dd></div>
+        <div><dt>Оборот вокруг оси</dt><dd>23 ч 56 мин</dd><dd class="sub">звёздные сутки</dd></div>
+      </dl>
+    </article>
+
+    <article class="card live" data-t="moon">
+      <div class="live-head">
+        <svg id="phase" class="phase" viewBox="-54 -54 108 108" role="img" aria-label="Фаза Луны"></svg>
+        <div>
+          <h3>Луна</h3>
+          <p class="big" id="m-phase">…</p>
+          <p class="dim" id="m-illum">&nbsp;</p>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>Расстояние от Земли</dt><dd id="m-dist">…</dd><dd class="sub">в среднем 384 400 км</dd></div>
+        <div><dt>Сигнал идёт</dt><dd id="m-delay">…</dd><dd class="sub">в одну сторону</dd></div>
+        <div><dt>Полнолуние</dt><dd id="m-full">…</dd><dd class="sub" id="m-full-in">&nbsp;</dd></div>
+        <div><dt>Новолуние</dt><dd id="m-new">…</dd><dd class="sub" id="m-new-in">&nbsp;</dd></div>
+        <div><dt>Оборот вокруг Земли</dt><dd>27,3 суток</dd><dd class="sub">к нам всегда одной стороной</dd></div>
+        <div><dt>Полдень на Луне</dt><dd id="m-noon">…</dd><dd class="sub">долгота, где Солнце в зените</dd></div>
+      </dl>
+    </article>
+
+    <article class="card live" data-t="mars">
+      <div class="live-head">
+        <span class="mini-mars" aria-hidden="true"></span>
+        <div>
+          <h3>Марс</h3>
+          <p class="big clock" id="r-clock">…</p>
+          <p class="dim">координированное марсианское время (MTC)</p>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>Расстояние от Земли</dt><dd id="r-dist">…</dd><dd class="sub" id="r-rate">&nbsp;</dd></div>
+        <div><dt>Сигнал идёт</dt><dd id="r-delay">…</dd><dd class="sub">в одну сторону</dd></div>
+        <div><dt>Сезон</dt><dd id="r-season">…</dd><dd class="sub" id="r-year">&nbsp;</dd></div>
+        <div><dt>Сутки на Марсе</dt><dd>24 ч 39 мин</dd><dd class="sub">один сол</dd></div>
+        <div><dt>Perseverance, кратер Езеро</dt><dd id="r-pers">…</dd></div>
+        <div><dt>Curiosity, кратер Гейл</dt><dd id="r-cur">…</dd></div>
+      </dl>
+    </article>
+
+    <article class="card orbit">
+      <h3>Земля и Марс вокруг Солнца</h3>
+      <p class="dim">Вид сверху на плоскость орбит. Передвиньте ползунок, чтобы увидеть, как планеты сходятся и расходятся.</p>
+      <svg id="orbit" viewBox="-180 -180 360 360" role="img" aria-labelledby="o-title">
+        <title id="o-title">Схема: Солнце, орбиты Земли и Марса и положение планет на выбранную дату</title>
+        <path id="o-pe" class="o-path"/>
+        <path id="o-pm" class="o-path"/>
+        <line id="o-line" class="o-link"/>
+        <circle r="17" class="o-glow"/><circle r="7" class="o-sun"/>
+        <g id="o-earth"><circle r="6" class="o-earth"/><text class="o-lab" y="-11">Земля</text></g>
+        <g id="o-mars"><circle r="5" class="o-mars"/><text class="o-lab" y="-10">Марс</text></g>
+      </svg>
+      <div class="o-read">
+        <div><span>Дата</span><b id="o-date">…</b></div>
+        <div><span>Расстояние</span><b id="o-dist">…</b></div>
+        <div><span>Сигнал</span><b id="o-delay">…</b></div>
+      </div>
+      <p class="o-status" id="o-status" aria-live="polite">&nbsp;</p>
+      <div class="o-ctl">
+        <button class="btn sm" id="o-play" type="button" title="Показать, как планеты движутся в ближайшие годы">Прокрутить</button>
+        <div class="o-slider">
+          <input type="range" id="o-range" min="0" max="1000" value="0" step="1" aria-label="Сдвиг даты в сутках от сегодняшнего дня">
+          <div class="o-ticks" id="o-ticks" aria-hidden="true"></div>
+        </div>
+        <button class="btn sm ghost" id="o-reset" type="button">Сегодня</button>
+      </div>
+      <ul class="keydates">
+        <li><span>Ближайшее сближение с Марсом</span><b id="k-close">…</b></li>
+        <li><span>Следующее окно запуска (оценка)</span><b id="k-window">…</b></li>
+      </ul>
+    </article>
+    <article class="card daymap">
+      <h3>День и ночь на Земле</h3>
+      <p class="dim">Тень настоящая: так Солнце освещает планету в эту минуту. На ночной стороне видны огни городов. Белая линия показывает, где МКС пролетит за ближайший виток.</p>
+      <div class="dm-map" id="dm-map">
+        <canvas id="dm-canvas" width="1440" height="720" role="img" aria-label="Карта мира: освещённая Солнцем часть и ночная сторона с огнями городов"></canvas>
+        <svg id="dm-track" viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
+          <path id="dm-past" class="dm-past"/>
+          <path id="dm-future" class="dm-future"/>
+        </svg>
+        <span class="dm-pin dm-sun" id="dm-sun" title="Здесь Солнце в зените"></span>
+        <span class="dm-pin dm-moon" id="dm-moon" title="Здесь Луна в зените"></span>
+        <span class="dm-pin dm-iss" id="dm-iss" hidden><i></i><b>МКС</b></span>
+        <span class="dm-pin dm-cross" id="dm-cross" hidden></span>
+      </div>
+      <p class="dm-probe" id="dm-probe" aria-live="polite">Наведите курсор или нажмите на карту: покажу, день там или ночь и который час по Солнцу.</p>
+      <p><button class="linkbtn" type="button" data-show="earth:МКС">Показать МКС на объёмной Земле</button></p>
+      <dl class="stats dm-stats">
+        <div><dt>МКС сейчас над точкой</dt><dd id="dm-isspt">…</dd><dd class="sub" id="dm-isslit">&nbsp;</dd></div>
+        <div><dt>Высота и скорость МКС</dt><dd id="dm-issalt">…</dd><dd class="sub" id="dm-issv">&nbsp;</dd></div>
+        <div><dt><span class="dm-key dm-sun"></span>Солнце в зените над</dt><dd id="dm-sunpt">…</dd><dd class="sub">там сейчас полдень</dd></div>
+        <div><dt><span class="dm-key dm-moon"></span>Луна в зените над</dt><dd id="dm-moonpt">…</dd><dd class="sub">там она прямо над головой</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="fleet" data-nav="Аппараты">
+  <header class="sh">
+    <p class="kicker">Роботы на месте</p>
+    <h2>Кто работает там прямо сейчас</h2>
+    <p class="lede" id="fleet-lede">Людей на Луне и Марсе пока нет, но работа идёт: на поверхности и на орбитах трудятся автоматические аппараты.</p>
+  </header>
+  <div class="fleet" id="fleet-box"><div class="empty">Загружаю список аппаратов…</div></div>
+  <p class="note" id="fleet-note"></p>
+</section>
+
+<section id="timeline" data-nav="Хроника">
+  <header class="sh">
+    <p class="kicker">От Artemis I до первых людей на Марсе</p>
+    <h2>Хроника миссий</h2>
+    <p class="lede">Что уже состоялось, что идёт сейчас и что только запланировано. Нажмите на событие, чтобы раскрыть подробности и источники.</p>
+  </header>
+  <div class="tl-wrap">
+    <aside class="card tl-side">
+      <div class="chips" data-group="tag" role="group" aria-label="Фильтр хроники"></div>
+      <ul class="tl-stats" id="tlstats"></ul>
+      <p class="tl-next" id="tlnext"></p>
+    </aside>
+    <ol class="tl" id="tl"><li class="empty">Загружаю хронику…</li></ol>
+  </div>
+</section>
+
+<section id="launches" data-nav="Запуски">
+  <header class="sh">
+    <p class="kicker">Расписание стартов</p>
+    <h2>Ближайшие запуски</h2>
+    <p class="lede">Старты к Луне и Марсу и испытания техники для них. Даты часто сдвигаются, поэтому расписание обновляется автоматически вместе с новостями.</p>
+  </header>
+  <div class="chips" id="lchips" role="group" aria-label="Фильтр запусков"></div>
+  <div class="launches" id="ln-box"><div class="empty">Загружаю расписание…</div></div>
+  <p class="note" id="ln-note"></p>
+</section>
+
+<section id="photos" data-nav="Фото">
+  <header class="sh">
+    <p class="kicker">Открытые архивы NASA</p>
+    <h2>Фото Луны и Марса</h2>
+    <p class="lede">Нажмите на снимок, чтобы открыть его крупно. В окне просмотра указан автор и есть ссылка на страницу снимка. Свежие кадры подтягиваются автоматически.</p>
+  </header>
+  <div class="chips" id="pchips" role="group" aria-label="Фильтр фото"></div>
+  <div class="gal" id="gal"></div>
+  <div class="more-row" id="galmore"></div>
+  <dialog id="lb" aria-label="Просмотр снимка">
+    <button class="lbx" type="button" aria-label="Закрыть">×</button>
+    <button class="lbn prev" type="button" aria-label="Предыдущий снимок">‹</button>
+    <button class="lbn next" type="button" aria-label="Следующий снимок">›</button>
+    <img id="lbi" alt="">
+    <div id="lbc"></div>
+  </dialog>
+</section>
+
+<section id="archives">
+  <header class="sh">
+    <p class="kicker">Первоисточники</p>
+    <h2>Где смотреть официальные фото</h2>
+    <p class="lede">Девять открытых архивов, откуда берутся снимки Луны и Марса.</p>
+  </header>
+  <div class="arch">
+    <a href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer"><b>NASA Image and Video Library</b><span>Весь медиаархив NASA, включая Artemis. Поиск по ключевым словам.</span></a>
+    <a href="https://science.nasa.gov/photojournal/" target="_blank" rel="noopener noreferrer"><b>Planetary Photojournal</b><span>Снимки PIA по Марсу и Луне с подробными описаниями.</span></a>
+    <a data-t="mars" href="https://mars.nasa.gov/mars2020/multimedia/raw-images/" target="_blank" rel="noopener noreferrer"><b>Perseverance: сырые кадры</b><span>Новые снимки с марсохода, обновляются почти каждый день.</span></a>
+    <a data-t="mars" href="https://mars.nasa.gov/msl/multimedia/raw-images/" target="_blank" rel="noopener noreferrer"><b>Curiosity: сырые кадры</b><span>Ежедневные кадры из кратера Гейл.</span></a>
+    <a data-t="mars" href="https://www.uahirise.org/" target="_blank" rel="noopener noreferrer"><b>HiRISE</b><span>Марс с орбиты в очень высоком разрешении (NASA/JPL/UArizona).</span></a>
+    <a data-t="moon" href="https://www.lroc.im-ldi.com/" target="_blank" rel="noopener noreferrer"><b>LROC</b><span>Камера Lunar Reconnaissance Orbiter: вся Луна, включая южный полюс.</span></a>
+    <a data-t="moon" href="https://www.nasa.gov/humans-in-space/artemis/" target="_blank" rel="noopener noreferrer"><b>Программа Artemis</b><span>Официальные новости и фото лунных миссий NASA.</span></a>
+    <a href="https://www.esa.int/news-media/multimedia/images" target="_blank" rel="noopener noreferrer"><b>ESA Multimedia</b><span>Mars Express, ExoMars и другие. Часто под лицензией CC BY-SA 3.0 IGO.</span></a>
+    <a href="https://science.nasa.gov/apod/" target="_blank" rel="noopener noreferrer"><b>Astronomy Picture of the Day</b><span>Астрономический снимок дня с объяснением.</span></a>
+  </div>
+  <p class="note">Снимки NASA обычно не защищены авторским правом, но при использовании указывайте автора и не намекайте на одобрение NASA. У ESA и других агентств условия свои: проверяйте их у каждого снимка.</p>
+</section>
+
+<section id="news" data-nav="Новости">
+  <header class="sh">
+    <p class="kicker">NASA, ESA, Space.com и другие</p>
+    <h2>Свежие новости</h2>
+    <p class="lede" id="fnote">Заголовки на языке оригинала, ссылки ведут на первоисточники.</p>
+  </header>
+  <div class="chips" id="nchips" role="group" aria-label="Фильтр новостей"></div>
+  <div class="feed" id="feed" aria-live="polite"><div class="empty">Загружаю ленту…</div></div>
+</section>
+
+<section id="numbers" data-nav="Цифры">
+  <header class="sh">
+    <p class="kicker">Сравнение</p>
+    <h2>Луна и Марс в цифрах</h2>
+    <p class="lede">Два очень разных мира: один в трёх днях пути, другой в полугоде с лишним.</p>
+  </header>
+
+  <div class="duo">
+    <div class="card scale">
+      <h3>Размеры в одном масштабе</h3>
+      <div class="discs" role="img" aria-label="Земля, Марс и Луна в одном масштабе: Марс примерно вдвое меньше Земли, Луна почти вчетверо меньше">
+        <figure><span class="w earth"></span><figcaption><b>Земля</b>12 742 км</figcaption></figure>
+        <figure><span class="w mars"></span><figcaption><b>Марс</b>6 779 км</figcaption></figure>
+        <figure><span class="w moon"></span><figcaption><b>Луна</b>3 474 км</figcaption></figure>
+      </div>
+    </div>
+    <div class="card weight">
+      <h3>Сколько вы весите там</h3>
+      <label for="w-in">Ваш вес на Земле, кг</label>
+      <input id="w-in" type="number" min="1" max="500" step="1" value="70" inputmode="decimal">
+      <div class="w-out">
+        <div data-t="moon"><span>На Луне весы покажут</span><b id="w-moon">11,6 кг</b></div>
+        <div data-t="mars"><span>На Марсе</span><b id="w-mars">26,5 кг</b></div>
+      </div>
+      <p class="dim">Прыжок на полметра на Земле стал бы прыжком на 3 метра на Луне и на 1,3 метра на Марсе, если бы не скафандр.</p>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+  <thead><tr><th></th><th>Земля</th><th class="m">Луна</th><th class="r">Марс</th></tr></thead>
+  <tbody>
+  <tr><th>Сила тяжести</th><td>9,81 м/с²</td><td>1,62 м/с² (16,5% земной)</td><td>3,72 м/с² (38% земной)</td></tr>
+  <tr><th>Сутки</th><td>24 часа</td><td>29,5 земных суток</td><td>24 ч 39 мин 35 с</td></tr>
+  <tr><th>Год</th><td>365,25 суток</td><td>обходит Землю за 27,3 суток</td><td>687 земных суток</td></tr>
+  <tr><th>Температура</th><td>в среднем +15 °C</td><td>от −173 до +127 °C</td><td>от −153 до +20 °C, в среднем около −63 °C</td></tr>
+  <tr><th>Атмосфера</th><td>азот и кислород, 1013 мбар</td><td>практически нет</td><td>углекислый газ (95%), около 6 мбар</td></tr>
+  </tbody></table></div>
+
+  <h3 class="h3">Дорога туда</h3>
+  <div class="tw"><table>
+  <thead><tr><th></th><th class="m">Луна</th><th class="r">Марс</th></tr></thead>
+  <tbody>
+  <tr><th>Расстояние</th><td>около 384 000 км</td><td>от 55 млн км до 400 млн км</td></tr>
+  <tr><th>Дорога в одну сторону</th><td>около 3 суток</td><td>7–9 месяцев</td></tr>
+  <tr><th>Задержка сигнала</th><td>около 1,3 с</td><td>от 3 до 22 минут</td></tr>
+  <tr><th>Возможность стартовать</th><td>почти в любой момент</td><td>окно раз в два года с небольшим</td></tr>
+  <tr><th>Помощь с Земли</th><td>экстренное возвращение за дни</td><td>нет, экипаж автономен</td></tr>
+  </tbody></table></div>
+  <p class="note">Для Марса важнее всего последняя строка: именно автономность делает его принципиально сложнее Луны.</p>
+
+  <div class="card signal">
+    <h3>Почувствуйте задержку</h3>
+    <p class="dim">Радиосигнал летит со скоростью света. Нажмите кнопку и сравните, сколько он идёт до Луны и до Марса при их нынешнем положении.</p>
+    <div class="lane" data-t="moon"><span>Земля</span><div class="beam"><i></i></div><span>Луна</span><output id="s-moon">…</output></div>
+    <div class="lane" data-t="mars"><span>Земля</span><div class="beam"><i></i></div><span>Марс</span><output id="s-mars">…</output></div>
+    <div class="s-ctl">
+      <button class="btn sm" id="s-go" type="button">Отправить сигнал</button>
+      <label class="chk"><input type="checkbox" id="s-fast"> ускорить в 60 раз</label>
+    </div>
+    <p class="note" id="s-note" aria-live="polite">&nbsp;</p>
+  </div>
+</section>
+
+<section id="base" data-nav="База">
+  <header class="sh">
+    <p class="kicker">Программа Moon Base</p>
+    <h2>Лунная база: что строят на южном полюсе</h2>
+  </header>
+  <div class="tech">
+  <details open><summary><span class="what">План и деньги</span><span class="badge">Объявлен в марте 2026</span></summary><div>
+  <p>NASA планирует постоянную базу у южного полюса Луны. Цифры в источниках расходятся: около 20 млрд долларов на первые семь лет или около 30 млрд на весь одиннадцатилетний план. В плане 79 запусков, 73 посадочных аппарата, 10 луноходов и четыре жилых модуля. Около 2032 года база должна перейти от демонстраций к полупостоянному жилью.</p></div></details>
+
+  <details><summary><span class="what">Первые миссии</span><span class="badge">Сроки сдвигаются</span></summary><div>
+  <p><b>Moon Base I.</b> Аппарат Blue Moon Mark 1 «Endurance» от Blue Origin. Сначала его планировали на осень 2026 года, но на 9 декабря запуска не было, и оценки сдвинулись на начало 2027-го. Ракета New Glenn, на которой он полетит, взорвалась на стартовой площадке вскоре после майской презентации, так что график остаётся рискованным.</p>
+  <p><b>Moon Base II.</b> Аппарат Griffin от Astrobotic с луноходом FLIP полетит на Falcon Heavy. Его планировали на конец 2026 года, теперь оценки называют не раньше января 2027-го.</p>
+  <p><b>Жилой модуль.</b> 8 декабря 2026 года NASA и Итальянское космическое агентство подписали соглашение: Италия строит многоцелевой жилой модуль, в котором астронавты смогут жить до 30 суток, а NASA доставляет его на Луну. Дата запуска не названа.</p>
+  <p><b>Луноходы.</b> Для астронавтов их делают Astrolab (CLV-1) и Lunar Outpost (Pegasus); контракты около 219 и 220 млн долларов. Доставит их Blue Origin в 2028 году.</p></div></details>
+
+  <details><summary><span class="what">Энергия: реактор и лунная ночь</span><span class="badge">Цель: 2030 год</span></summary><div>
+  <p>NASA и Министерство энергетики подтвердили цель поставить первый ядерный реактор на Луне к 2030 году. Мощность в источниках разная: от 20 до 100 кВт. Миссия Skyfall (2028) проверит реактор SR-1 в дальнем космосе, а данные пойдут в проект лунного реактора.</p></div></details>
+  </div>
+</section>
+
+<section id="barriers" data-nav="Барьеры">
+  <header class="sh">
+    <p class="kicker">Что мешает</p>
+    <h2>Три технических барьера</h2>
+  </header>
+  <div class="tech">
+  <details open><summary><span class="what">1. Дозаправка на орбите</span><span class="badge">Передача между кораблями не показана</span></summary><div>
+  <p><b>Зачем.</b> Starship очень велик, поэтому перед полётом к Луне ему нужно заправиться на орбите. По оценкам, для заполнения орбитального депо потребуется от четырёх до четырнадцати рейсов танкеров. Для Марса нужна та же технология.</p>
+  <p><b>Состояние на ноябрь 2026.</b> Первую передачу топлива от корабля к кораблю планировали на март 2025 года. По данным на октябрь 2026 публичной даты у неё нет, а график NASA, показанный на Международном астронавтическом конгрессе, ставит её на начало 2027 года.</p>
+  <p><b>Почему трудно.</b> В невесомости жидкий метан и кислород нужно собрать у заборника, удержать холодными и не потерять на испарение. К тому же два корабля должны сами сблизиться и состыковаться. Передача между баками одного корабля в 2024 году уже была, но это значительно проще.</p>
+  <p><b>Что смотреть.</b> Сначала передача между двумя кораблями, потом заправка полноценного депо.</p></div></details>
+
+  <details><summary><span class="what">2. Скафандры</span><span class="badge">До первого вылета в космос</span></summary><div>
+  <p><b>Зачем.</b> Скафандр AxEMU, который делает Axiom Space (дизайн вместе с Prada), должен позволять работать на поверхности Луны свободнее, чем скафандры «Аполлона»: например, приседать и подбирать образцы.</p>
+  <p><b>Состояние.</b> По сообщению NASA, Axiom завершила технический обзор, и теперь агентство оценивает готовность скафандра для Artemis III. Первый вылет скафандра в космос планируют в 2027 году, на МКС или на борту аппарата во время Artemis III. В апреле 2026 года генеральный инспектор NASA указал на проблемы с этим скафандром, а в сентябре сообщалось, что Axiom готовит упрощённую версию.</p>
+  <p><b>Что смотреть.</b> Успешные испытания в космосе в 2027 году. До них говорить о готовности к высадке рано.</p></div></details>
+
+  <details><summary><span class="what">3. Защита от радиации</span><span class="badge">Для Марса решения нет</span></summary><div>
+  <p><b>Состояние.</b> Новый лимит NASA равен 600 мЗв за всю карьеру и одинаков для всех астронавтов (раньше он зависел от возраста и пола). У ESA и ряда других агентств лимит 1000 мЗв. Одни галактические космические лучи дают на полёт к Марсу и обратно около 662 мЗв, а оценки NASA для всей миссии лежат от 685 мЗв до более чем 1700 мЗв.</p>
+  <p><b>Что пробуют.</b> Экранирование (по слайду NASA, слой в 20 г/см² срезает дозу лишь на 15–30%), быстрые перелёты и старт ближе к максимуму солнечной активности. Луна здесь полигон: лунная миссия даёт порядка 30 мЗв.</p>
+  <p><b>Что смотреть.</b> Появится ли способ получить для Марса дозу ниже лимита, а не просто его пересмотреть.</p></div></details>
+  </div>
+
+  <div class="bars card">
+  <h3>Доза радиации в мЗв: сравнение</h3>
+  <div class="bar"><span>Лунная миссия (оценка NASA): 30</span><div class="track"><div class="fill" style="--w:1.8%"></div></div></div>
+  <div class="bar"><span>Рекордная сумма за все полёты астронавта NASA на МКС: 240–290</span><div class="track"><div class="fill iss" style="--w:17%"></div></div></div>
+  <div class="bar"><span>Марс, туда и обратно, только космические лучи: около 662</span><div class="track"><div class="fill mars" style="--w:39%"></div></div></div>
+  <div class="bar"><span>Марс, оценки NASA для всей миссии: от 685 до более 1700</span><div class="track"><div class="fill rng" style="--w:100%"></div></div></div>
+  <p class="note">Пунктир на каждой шкале: карьерный лимит NASA, 600 мЗв. Шкала идёт до 1700 мЗв.</p>
+  </div>
+
+  <h2 class="h2-sub" id="mars-barriers">Ещё три барьера для Марса</h2>
+  <div class="tech">
+  <details class="m"><summary><span class="what">1. Посадка тяжёлого корабля</span><span class="badge">Не решено</span></summary><div>
+  <p>Атмосфера Марса слишком тонкая, чтобы парашюты затормозили тяжёлый корабль, но достаточно плотная, чтобы он сильно нагревался при спуске. Самые тяжёлые аппараты, севшие на Марс, весили порядка тонны (например, марсоход Perseverance). Экипажу нужны десятки тонн, и пока никто не показал, как посадить столько.</p></div></details>
+
+  <details class="m"><summary><span class="what">2. Кислород на месте</span><span class="badge">Пока эксперимент</span></summary><div>
+  <p>Прибор MOXIE на Perseverance получал кислород из марсианского углекислого газа, но за все запуски дал порядка 122 г. Для взлёта с Марса и дыхания экипажа нужны тонны, то есть установку придётся увеличить на порядки.</p></div></details>
+
+  <details class="m"><summary><span class="what">3. Здоровье и автономность</span><span class="badge">Мало данных</span></summary><div>
+  <p>Невесомость ослабляет кости и мышцы и ухудшает зрение. При марсианской гравитации (около 0,38 g) долго не жил никто, и последствия неизвестны. Сигнал с Земли идёт от 3 до 22 минут, поэтому медицинские проблемы экипаж решает сам.</p></div></details>
+  </div>
+  <p class="note">Эти три пункта опираются на устоявшиеся факты, а не на новости.</p>
+</section>
+
+<section id="watch" data-nav="Следить">
+  <header class="sh">
+    <p class="kicker">Личный чек-лист</p>
+    <h2>За чем следить дальше</h2>
+    <p class="lede">Отмечайте события по мере того, как они происходят. Отметки сохраняются только в вашем браузере.</p>
+  </header>
+  <p class="prog" id="prog"></p>
+  <div class="prog-bar" aria-hidden="true"><i id="progfill"></i></div>
+  <div class="cl" id="cl"></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>Люди на Луне и Марсе.</b> Фото: NASA, JPL-Caltech, MSSS, USGS. Новости: заголовки и ссылки на оригинальные публикации NASA, ESA, SpaceNews, Spaceflight Now, Space.com и The Planetary Society.</p>
+    <p>Изображения планет в карточках: Земля — снимок «Аполлона-17» (NASA), Луна — снимок экипажа Artemis II (NASA), Марс — мозаика Viking (NASA/JPL-Caltech/USGS).</p>
+    <p>Карты планет. Земля: NASA EOSDIS GIBS и Worldview (снимки спутника NOAA-20, Blue Marble, Black Marble). Луна: NASA SVS и LROC. Марс: NASA/JPL/USGS (мозаика Viking MDIM 2.1). Рельеф: лазерные высотомеры LOLA (Луна) и MOLA (Марс), архив NASA PDS. Подробные снимки при приближении: NASA GIBS (VIIRS, Blue Marble, Landsat), USGS Astrogeology (LROC WAC, JAXA/SELENE «Кагуя», Viking MDIM 2.1, THEMIS), мозаика CTX (NASA/JPL/MSSS, Caltech Murray Lab, Esri). Маршруты марсоходов: NASA/JPL-Caltech. Расписание запусков: The Space Devs, Launch Library 2. Орбита МКС: CelesTrak.</p>
+    <p id="foot-upd">&nbsp;</p>
+    <p>Положения планет рассчитываются приближённо: расстояние до Марса с точностью около 0,05%, до Луны в пределах 100 км.</p>
+    <a class="btn sm ghost" href="#top">Наверх</a>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Наверх" hidden>↑</button>
+<noscript><p class="noscript">Для хроники, фото и новостей нужен JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/search.js"></script>
+<script type="module" src="js/live.js"></script>
+<script type="module" src="js/daymap.js"></script>
+<script type="module" src="js/hero.js"></script>
+<script type="module" src="js/fx.js"></script>
+</body>
+</html>
