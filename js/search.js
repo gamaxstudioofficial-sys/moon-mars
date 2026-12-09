@@ -21,13 +21,16 @@ if (dlg && typeof dlg.showModal === 'function') {
   const norm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/['’«»"]/g, '');
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-  let index = [], results = [], active = 0, places = null, moments = null;
+  let index = [], results = [], active = 0, places = null, moments = null, panos = null;
 
   // Места на планетах (для объёмных моделей) подгружаем один раз.
   fetch('data/places.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => { places = j.items || []; }).catch(() => { places = []; });
 
   // Моменты истории для машины времени.
   fetch('data/moments.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => { moments = j.items || []; index = []; }).catch(() => { moments = []; });
+
+  // Круговые панорамы с поверхности.
+  fetch('data/panoramas.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => { panos = j.items || []; }).catch(() => { panos = []; });
 
   function build() {
     const items = searchIndex();
@@ -44,6 +47,10 @@ if (dlg && typeof dlg.showModal === 'function') {
         go: () => document.dispatchEvent(new CustomEvent('mm:show', { detail: { body: m.body, moment: m.id } })),
       }));
     }
+    (panos || []).forEach((p) => items.push({
+      type: 'Панорама', tag: p.body, title: p.title, sub: p.when || '', text: `${p.text} ${p.name} осмотреться панорама 360`,
+      go: () => document.dispatchEvent(new CustomEvent('mm:pano', { detail: { id: p.id } })),
+    }));
     if (!noGlobe && !document.getElementById('dm-iss')?.hidden) {
       items.push({
         type: 'Место на шаре', tag: 'earth', title: 'Международная космическая станция (МКС)', sub: 'Земля', text: 'орбитальная станция iss',

@@ -1,0 +1,86 @@
+{
+  "note": "Круговые панорамы с поверхности для окна «Осмотреться». Снимки NASA из открытой фототеки images.nasa.gov, уменьшенные копии лежат в assets/pano. span: сколько градусов по горизонту охватывает панорама (360 — полный круг). top и bottom: на сколько градусов выше и ниже горизонта она простирается (подобрано по картинке). sky: продолжать ли небо выше верхнего края его же цветом. ragged: верхний край снимка рваный, высоко вверх смотреть не даём. place: место из places.json, в карточке которого появится кнопка. route и sol: марсоход и марсианский день съёмки, по ним панорама ставится на маршрут.",
+  "items": [
+    {
+      "id": "m20-brightangel", "body": "mars", "place": "Perseverance", "route": "perseverance", "sol": 1178,
+      "name": "Брайт-Эйнджел", "title": "Perseverance: русло древней реки",
+      "when": "12 июня 2024 года, сол 1178",
+      "text": "Место под названием «Брайт-Эйнджел»: миллиарды лет назад здесь текла река. Панорама склеена из 346 кадров камеры Mastcam-Z. Цвета усилены, чтобы лучше различались породы.",
+      "credit": "NASA/JPL-Caltech/ASU/MSSS", "page": "https://images.nasa.gov/details/PIA26369",
+      "file": "assets/pano/m20-brightangel.jpg", "small": "assets/pano/m20-brightangel-m.jpg",
+      "span": 360, "top": 17.6, "bottom": -70.4, "sky": true, "start": 0
+    },
+    {
+      "id": "m20-landing", "body": "mars", "place": "Perseverance", "route": "perseverance", "sol": 3,
+      "name": "Место посадки", "title": "Perseverance: первые дни на Марсе",
+      "when": "21 февраля 2021 года, сол 3",
+      "text": "Первая круговая панорама камеры Mastcam-Z, снятая на третий марсианский день после посадки: 142 кадра. Вокруг дно кратера Езеро, вдали видны его вал и обрыв древней речной дельты.",
+      "credit": "NASA/JPL-Caltech/MSSS/ASU", "page": "https://images.nasa.gov/details/PIA24264",
+      "file": "assets/pano/m20-landing.jpg", "small": "assets/pano/m20-landing-m.jpg",
+      "span": 360, "top": 7.2, "bottom": -88.3, "sky": true, "start": -60
+    },
+    {
+      "id": "m20-vanzyl", "body": "mars", "place": "Perseverance", "route": "perseverance", "sol": 60,
+      "name": "Площадка Ван Зила", "title": "Perseverance: смотровая площадка Ван Зила",
+      "when": "15–26 апреля 2021 года, солы 53–64",
+      "text": "Здесь марсоход простоял 13 дней, пока вертолёт Ingenuity совершал свои первые полёты. Панорама собрана из 992 кадров; в оригинале в ней 2,4 миллиарда точек.",
+      "credit": "NASA/JPL-Caltech/ASU/MSSS", "page": "https://images.nasa.gov/details/PIA24663",
+      "file": "assets/pano/m20-vanzyl.jpg", "small": "assets/pano/m20-vanzyl-m.jpg",
+      "span": 360, "top": 9.1, "bottom": -70.8, "sky": true, "start": 20
+    },
+    {
+      "id": "m20-falbreen", "body": "mars", "place": "Perseverance", "route": "perseverance", "sol": 1516,
+      "name": "Фалбрин", "title": "Perseverance: участок «Фалбрин»",
+      "when": "26 мая 2025 года, сол 1516",
+      "text": "Панорама из 96 кадров. Цвета усилены для контраста, поэтому небо получилось голубым; на самом деле марсианское небо обычно рыжеватое.",
+      "credit": "NASA/JPL-Caltech/ASU/MSSS", "page": "https://images.nasa.gov/details/PIA26644",
+      "file": "assets/pano/m20-falbreen.jpg", "small": null,
+      "span": 360, "top": 21, "bottom": -67, "sky": true, "start": 0
+    },
+    {
+      "id": "msl-gediz", "body": "mars", "place": "Curiosity", "route": "curiosity", "sol": 4220,
+      "name": "Канал Гедиз", "title": "Curiosity: внутри канала Гедиз",
+      "when": "19 июня 2024 года, сол 4220",
+      "text": "Марсоход стоит в русле на склоне горы Шарп. Панорама склеена из 336 кадров. Цвета приведены к тому, как их увидел бы человек при земном освещении.",
+      "credit": "NASA/JPL-Caltech/MSSS", "page": "https://images.nasa.gov/details/PIA26363",
+      "file": "assets/pano/msl-gediz.jpg", "small": null,
+      "span": 360, "top": 25.2, "bottom": -77.1, "sky": true, "ragged": true, "start": 0
+    },
+    {
+      "id": "msl-boxwork", "body": "mars", "place": "Curiosity", "route": "curiosity", "sol": 4451,
+      "name": "Коробчатые гряды", "title": "Curiosity: «коробчатые» гряды",
+      "when": "15–18 мая 2025 года, солы 4451–4454",
+      "text": "Район, расчерченный низкими затвердевшими грядами: с орбиты они похожи на соты. Панорама из 291 кадра.",
+      "credit": "NASA/JPL-Caltech/MSSS", "page": "https://images.nasa.gov/details/PIA26559",
+      "file": "assets/pano/msl-boxwork.jpg", "small": null,
+      "span": 360, "top": 22.8, "bottom": -72.3, "sky": true, "ragged": true, "start": 0
+    },
+    {
+      "id": "a17-station6", "body": "moon", "place": "Аполлон-17",
+      "name": "Аполлон-17, стоянка 6", "title": "«Аполлон-17»: расколотый валун",
+      "when": "декабрь 1972 года, третий выход на поверхность",
+      "text": "Подножие Северного массива в долине Тавр-Литтров. Огромный валун скатился со склона горы и раскололся; рядом стоит луноход и работает один из астронавтов. Панорама собрана из кадров, снятых вручную камерой «Хассельблад».",
+      "credit": "NASA", "page": "https://images.nasa.gov/details/jsc2004e52779",
+      "file": "assets/pano/a17-station6.jpg", "small": "assets/pano/a17-station6-m.jpg",
+      "span": 360, "top": 16.8, "bottom": -28.7, "sky": false, "start": 70
+    },
+    {
+      "id": "a17-station5", "body": "moon", "place": "Аполлон-17",
+      "name": "Аполлон-17, стоянка 5", "title": "«Аполлон-17»: край кратера Камелот",
+      "when": "декабрь 1972 года, второй выход на поверхность",
+      "text": "Россыпь валунов на краю кратера Камелот. Вдали между камнями виден один из астронавтов. Панорама собрана из кадров, снятых вручную камерой «Хассельблад».",
+      "credit": "NASA", "page": "https://images.nasa.gov/details/jsc2004e20304",
+      "file": "assets/pano/a17-station5.jpg", "small": "assets/pano/a17-station5-m.jpg",
+      "span": 360, "top": 13.2, "bottom": -29.4, "sky": false, "start": 30
+    },
+    {
+      "id": "a11-crater", "body": "moon", "place": "Аполлон-11",
+      "name": "Аполлон-11, кратер", "title": "«Аполлон-11»: кратер у места посадки",
+      "when": "21 июля 1969 года",
+      "text": "Панорама Нила Армстронга. Он отошёл к кратеру, который заметил ещё при снижении, и снял его восемью кадрами. Слева вдали стоит лунный модуль «Орёл». Это не полный круг: назад повернуться нельзя.",
+      "credit": "NASA", "page": "https://images.nasa.gov/details/jsc2008e040725",
+      "file": "assets/pano/a11-crater.jpg", "small": "assets/pano/a11-crater-m.jpg",
+      "span": 180, "top": 17.8, "bottom": -33.5, "sky": false, "start": -55
+    }
+  ]
+}

@@ -82,6 +82,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
         <div class="scene-btns">
           <button class="btn sm ghost" type="button" id="g-open">Рассмотреть вблизи</button>
           <button class="btn sm ghost" type="button" id="g-time" title="Посмотреть на планеты в любой момент: например, в минуту посадки «Аполлона-11»">Машина времени</button>
+          <button class="btn sm ghost" type="button" data-pano="m20-brightangel" title="Осмотреться на поверхности: круговые панорамы с Марса и Луны">Встать на Марс</button>
         </div>
         <p class="scene-hint" id="g-hint">Потяните планету, чтобы повернуть; нажмите, чтобы рассмотреть вблизи.</p>
       </div>
@@ -158,6 +159,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
       <p class="pv-now" id="pv-pnow" aria-live="polite"></p>
       <p class="dim" id="pv-pmeta"></p>
       <button class="btn sm ghost" type="button" id="pv-route" hidden>Показать маршрут</button>
+      <div class="pv-panos" id="pv-panos" hidden></div>
     </article>
     <div class="pv-opts">
       <div class="seg" id="pv-light" role="group" aria-label="Освещение">
@@ -168,6 +170,25 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
       <label class="chk" id="pv-clouds-l"><input type="checkbox" id="pv-clouds" checked> облака</label>
     </div>
     <p class="dim">Под планетой машина времени: выберите момент истории, любую дату с 1900 по 2100 год или запустите время. Колёсико мыши, щипок двумя пальцами или двойной щелчок приближают: вблизи подгружается подробный снимок. Тяните планету, чтобы повернуть.</p>
+  </div>
+</dialog>
+
+<dialog id="pano" aria-label="Панорама с поверхности">
+  <canvas id="pano-canvas" tabindex="0" role="img" aria-label="Панорама с поверхности"></canvas>
+  <div class="pano-flat" id="pano-flat" hidden><img id="pano-flat-img" alt=""></div>
+  <p class="pano-load" id="pano-load" aria-live="polite">Загружаю панораму…</p>
+  <div class="pano-top">
+    <div class="pano-info">
+      <h3 id="pano-title"></h3>
+      <p id="pano-when"></p>
+    </div>
+  </div>
+  <button class="lbx" type="button" id="pano-close" aria-label="Закрыть">×</button>
+  <div class="pano-bottom">
+    <button class="pano-gyro" type="button" id="pano-gyro" aria-pressed="false" hidden>Поворот телефоном</button>
+    <p class="pano-text" id="pano-text"></p>
+    <p class="pano-credit"><span id="pano-hint"></span> <span id="pano-credit"></span></p>
+    <div class="pano-list" id="pano-list" role="group" aria-label="Другие панорамы"></div>
   </div>
 </dialog>
 
@@ -565,7 +586,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
   <div class="foot-in">
     <p><b>Люди на Луне и Марсе.</b> Фото: NASA, JPL-Caltech, MSSS, USGS. Новости: заголовки и ссылки на оригинальные публикации NASA, ESA, SpaceNews, Spaceflight Now, Space.com и The Planetary Society.</p>
     <p>Изображения планет в карточках: Земля — снимок «Аполлона-17» (NASA), Луна — снимок экипажа Artemis II (NASA), Марс — мозаика Viking (NASA/JPL-Caltech/USGS).</p>
-    <p>Карты планет. Земля: NASA EOSDIS GIBS и Worldview (снимки спутника NOAA-20, Blue Marble, Black Marble). Луна: NASA SVS и LROC. Марс: NASA/JPL/USGS (мозаика Viking MDIM 2.1). Рельеф: лазерные высотомеры LOLA (Луна) и MOLA (Марс), архив NASA PDS. Подробные снимки при приближении: NASA GIBS (VIIRS, Blue Marble, Landsat), USGS Astrogeology (LROC WAC, JAXA/SELENE «Кагуя», Viking MDIM 2.1, THEMIS), мозаика CTX (NASA/JPL/MSSS, Caltech Murray Lab, Esri). Маршруты марсоходов: NASA/JPL-Caltech. Сеансы связи с аппаратами: NASA DSN Now. Расписание запусков: The Space Devs, Launch Library 2. Орбита МКС: CelesTrak.</p>
+    <p>Карты планет. Земля: NASA EOSDIS GIBS и Worldview (снимки спутника NOAA-20, Blue Marble, Black Marble). Луна: NASA SVS и LROC. Марс: NASA/JPL/USGS (мозаика Viking MDIM 2.1). Рельеф: лазерные высотомеры LOLA (Луна) и MOLA (Марс), архив NASA PDS. Подробные снимки при приближении: NASA GIBS (VIIRS, Blue Marble, Landsat), USGS Astrogeology (LROC WAC, JAXA/SELENE «Кагуя», Viking MDIM 2.1, THEMIS), мозаика CTX (NASA/JPL/MSSS, Caltech Murray Lab, Esri). Маршруты марсоходов: NASA/JPL-Caltech. Сеансы связи с аппаратами: NASA DSN Now. Панорамы с поверхности: NASA/JPL-Caltech/ASU/MSSS (Марс), NASA (экипажи «Аполлонов»). Расписание запусков: The Space Devs, Launch Library 2. Орбита МКС: CelesTrak.</p>
     <p id="foot-upd">&nbsp;</p>
     <p>Положения планет рассчитываются приближённо: расстояние до Марса с точностью около 0,05%, до Луны в пределах 100 км.</p>
     <a class="btn sm ghost" href="#top">Наверх</a>
@@ -579,6 +600,7 @@ try { var t = localStorage.getItem('moonmars-theme'); if (t === 'light' || t ===
 <script type="module" src="js/dsn.js"></script>
 <script type="module" src="js/live.js"></script>
 <script type="module" src="js/daymap.js"></script>
+<script type="module" src="js/pano.js"></script>
 <script type="module" src="js/hero.js"></script>
 <script type="module" src="js/fx.js"></script>
 </body>

@@ -7,6 +7,7 @@ import { Globe, facing, mul, rotY, norm, transpose, qFromMat, qToMat, qAxis, qSl
 import { earth, moon, mars, earthMars, moonPoint } from './astro.js';
 import { parseTLE, satellite } from './iss.js';
 import { STATIONS, state as dsn, onDSN, tagOf, otherName, linkText, lightText } from './dsn.js';
+import { loadPanos, openPano } from './pano.js';
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -487,6 +488,7 @@ function selectPlace(index, info) {
   }
   viewer.lastFacts = 0;
   $('pv-route').hidden = !place.route;
+  showPanos(place);
   // Плавно поворачиваем планету так, чтобы место оказалось в центре, севером вверх.
   const target = placeTarget(place, clock.t);
   g.vel = [0, 0];
@@ -501,6 +503,73 @@ function selectPlace(index, info) {
   else if (zoom && g.zoom < zoom) g.zoomBy(zoom / g.zoom);
   // На телефоне карточка места находится под планетой: прокручиваем ровно настолько, чтобы она стала видна.
   $('pv-place').scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+
+// Круговые панорамы (js/pano.js): кнопки в карточке места и значки на маршруте марсохода.
+let panos = [];
+loadPanos().then((all) => {
+  panos = all;
+  if (viewer.place) showPanos(viewer.place);
+  if (viewer.body) buildPins(viewer.body);
+});
+function showPanos(place) {
+  const box = $('pv-panos'), mine = panos.filter((p) => p.body === viewer.body && p.place === place.name);
+  box.hidden = !mine.length;
+  box.textContent = '';
+  if (!mine.length) return;
+  const row = document.createElement('div');
+  box.appendChild(Object.assign(document.createElement('b'), { textContent: 'Осмотреться на месте' }));
+  for (const p of mine) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pv-chip'; b.textContent = p.name + (p.sol ? `, сол ${p.sol}` : '');
+    b.addEventListener('click', () => openPano(p.id));
+    row.appendChild(b);
+  }
+  box.appendChild(row);
+}
+// Значки панорам на маршруте: стоят в той точке, где марсоход был в день съёмки.
+function buildPins(name) {
+  viewer.pins?.forEach((x) => x.node.remove());
+  viewer.pins = [];
+  if (name !== 'mars') return;
+  for (const p of panos.filter((x) => x.body === 'mars' && x.route && Number.isFinite(x.sol))) {
+    const node = document.createElement('button');
+    node.type = 'button'; node.tabIndex = -1; node.className = 'pv-m panopt';
+    node.textContent = p.name; node.title = 'Осмотреться здесь: ' + p.title;
+    node.style.visibility = 'hidden';
+    node.addEventListener('click', () => openPano(p.id));
+    $('pv-marks').appendChild(node);
+    viewer.pins.push({ pano: p, node, vec: null, index: -1 });
+  }
+}
+// Расставить значки панорам. Видны на приближенном Марсе и только если марсоход к этому дню туда доехал.
+function drawPins(g, R, size, rad, t) {
+  if (!viewer.pins?.length) return;
+  const on = viewer.body === 'mars' && g.zoom >= 60 && $('pv-labels').checked;
+  for (const pin of viewer.pins) {
+    const r = routes.find((x) => x.id === pin.pano.route);
+    if (r && pin.index < 0) {
+      // Последняя точка маршрута с солом не позже дня съёмки.
+      let i = 0;
+      while (i + 1 < r.pts.length && r.pts[i + 1][2] <= pin.pano.sol) i++;
+      pin.index = i; pin.vec = [r.vec[i * 3], r.vec[i * 3 + 1], r.vec[i * 3 + 2]];
+    }
+    const reached = r && pin.vec && routeAt(r, t) > pin.index;
+    let show = false;
+    if (on && reached) {
+      const [a, b, c] = pin.vec;
+      const x = R[0] * a + R[1] * b + R[2] * c, y = R[3] * a + R[4] * b + R[5] * c, z = R[6] * a + R[7] * b + R[8] * c;
+      const sx = size / 2 + x * rad, sy = size / 2 - y * rad;
+      show = z > 0.1 && sx > -40 && sx < size + 40 && sy > -20 && sy < size + 20;
+      if (show) {
+        const left = sx > size * 0.6;
+        pin.node.classList.toggle('left', left);
+        pin.node.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) translate(${left ? '-100%' : '0'}, -50%)`;
+      }
+    }
+    pin.node.style.visibility = show ? 'visible' : 'hidden';
+    pin.node.style.opacity = show ? '1' : '0';
+  }
 }
 
 // Подписи на шаре и список тех же мест сбоку (до списка можно добраться с клавиатуры).
@@ -524,6 +593,7 @@ function buildMarks(name) {
     }
     return { place, node };
   });
+  buildPins(name); // значки панорам живут в том же слое, что и подписи: после очистки ставим их заново
 }
 // Моменты истории для выбранной планеты.
 function buildMoments(name) {
@@ -974,6 +1044,7 @@ function viewerFrame(ts) {
   scaleBar(g, b, size);
   drawRoutes(g, R, size, rad, now);
   drawBeams(g, R, size, rad);
+  drawPins(g, R, size, rad, now);
   g.canvas.parentElement.classList.toggle('zoomed', g.zoom > 1.12);
   for (const m of viewer.marks) {
     // У МКС и у точки под Луной положение всё время меняется; станция ещё и летит выше поверхности (lift > 1).

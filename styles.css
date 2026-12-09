@@ -264,6 +264,39 @@ h1 { font: 600 clamp(36px, 7.2vw, 68px)/1.04 "Unbounded", system-ui, sans-serif;
 .pv-opts { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center }
 .pv-side .chk { color: #b7c4d8 }
 #pv .lbx { z-index: 2 }
+/* «Встать на Марс»: окно с круговой панорамой */
+#pano { border: 0; padding: 0; width: min(98vw, 1500px); height: min(94vh, 900px); max-width: none; max-height: none; border-radius: 20px; background: #05080d; color: #e8eef7; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, .7) }
+#pano[open] { animation: pop .3s var(--ease) }
+#pano::backdrop { background: rgba(3, 5, 9, .94) }
+#pano-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none }
+#pano-canvas.grab { cursor: grabbing }
+#pano-canvas[hidden], .pano-flat[hidden], .pano-load[hidden], .pano-gyro[hidden], .pv-panos[hidden] { display: none }
+.pano-flat { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; display: flex; align-items: center }
+.pano-flat img { height: 70%; width: auto; max-width: none }
+.pano-load { position: absolute; left: 0; right: 0; top: 46%; margin: 0; text-align: center; color: #9db0c8; font-size: 15px; pointer-events: none }
+.pano-top { position: absolute; left: 0; right: 0; top: 0; padding: 16px 70px 38px 20px; background: linear-gradient(rgba(3, 5, 9, .82), transparent); pointer-events: none }
+.pano-info h3 { margin: 0; font: 600 clamp(17px, 2.4vw, 24px)/1.2 "Unbounded", system-ui, sans-serif; text-shadow: 0 1px 6px #000 }
+.pano-info p { margin: 4px 0 0; font-size: 13.5px; color: #b7c4d8; text-shadow: 0 1px 4px #000 }
+#pano .lbx { top: 12px; right: 12px; z-index: 2 }
+.pano-gyro { justify-self: start; pointer-events: auto; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(10, 16, 25, .72); color: #fff; font: 600 13px "Golos Text", system-ui, sans-serif; cursor: pointer }
+.pano-gyro[aria-pressed="true"] { background: #fff; color: #0a1019; border-color: #fff }
+.pano-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 8px; padding: 44px 20px 16px; background: linear-gradient(transparent, rgba(3, 5, 9, .88) 55%); pointer-events: none }
+.pano-text { margin: 0; max-width: 760px; font-size: 14.5px; line-height: 1.45; color: #dbe6f5; text-shadow: 0 1px 4px #000 }
+.pano-credit { margin: 0; font-size: 12.5px; color: #8296b0 }
+.pano-credit a { color: #b7c4d8; pointer-events: auto }
+.pano-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; pointer-events: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent }
+.pano-list .pv-chip { flex: none; background: rgba(10, 16, 25, .6) }
+.pano-list .pv-chip[aria-pressed="true"] { background: #fff; border-color: #fff; color: #0a1019 }
+@media (max-width: 640px) {
+  #pano { width: 100vw; height: 100dvh; border-radius: 0 }
+  .pano-text { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+}
+/* Кнопки панорам в карточке места и значки на маршруте */
+.pv-panos { display: grid; gap: 6px; width: 100% }
+.pv-panos b { font: 600 11.5px "Unbounded", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #9db0c8 }
+.pv-panos div { display: flex; flex-wrap: wrap; gap: 6px }
+.pv-m.panopt { --mc: #ffd15c; font-weight: 500; font-size: 12px }
+.pv-m.panopt::before { width: 11px; height: 11px; border-radius: 3px; background: #0a1019; border: 2px solid #ffd15c; animation: none }
 
 /* Окно поиска */
 #search { border: 1px solid var(--line); border-radius: 18px; padding: 0; width: min(94vw, 640px); max-width: none; margin-top: min(12vh, 110px); max-height: min(76vh, 620px); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); overflow: hidden }
