@@ -1,6 +1,46 @@
 {
-  "updated": "2026-12-09T12:17:24.289Z",
+  "updated": "2026-12-10T07:46:48.883Z",
   "items": [
+    {
+      "title": "NASA Awards Moon Base Transportation Engineering Support Contract",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
+      "source": "NASA",
+      "date": "2026-12-09",
+      "tag": "moon",
+      "summary": "NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency’s Kennedy Space Center in Florida. The office works with commercial providers to deliver the…"
+    },
+    {
+      "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
+      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
+      "source": "NASA",
+      "date": "2026-12-09",
+      "tag": "moon",
+      "summary": "Media accreditation is open for activities surrounding NASA’s Artemis III short stack tanking test at the agency’s Kennedy Space Center in Florida. This is the second SLS (Space Launch System) rocket NASA will send to the launch pad this…"
+    },
+    {
+      "title": "NASA taps Italian Space Agency to build Moon Base habitat module",
+      "url": "https://www.space.com/space-exploration/artemis/nasa-taps-italian-space-agency-to-build-moon-base-habitat-module",
+      "source": "Space.com",
+      "date": "2026-12-09",
+      "tag": "moon",
+      "summary": "Italy has signed on to contribute a habitat module to NASA's Moon Base in exchange for astronaut seats. Meanwhile, ESA is reviewing its past Gateway commitments."
+    },
+    {
+      "title": "SpaceX ships Super Heavy booster to Florida ahead of 1st Starship launch from Space Coast (photos)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-ships-super-heavy-booster-to-florida-ahead-of-1st-starship-launch-from-space-coast-photos",
+      "source": "Space.com",
+      "date": "2026-12-09",
+      "tag": "tech",
+      "summary": "SpaceX is sending a Super Heavy booster to Florida ahead of Starship's first launch from the Sunshine State, which is targeted for January 2027."
+    },
+    {
+      "title": "NASA's Mars Odyssey orbiter ends its record-setting 25-year mission at the Red Planet",
+      "url": "https://www.space.com/space-exploration/mars-rovers/nasas-mars-odyssey-orbiter-ends-its-record-setting-25-year-mission-at-the-red-planet",
+      "source": "Space.com",
+      "date": "2026-12-09",
+      "tag": "mars",
+      "summary": "After more than 25 years in orbit around the Red Planet, NASA's Mars Odyssey orbiter has officially ended its mission due to hardware malfunctions."
+    },
     {
       "title": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras",
       "url": "https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/",
@@ -8,6 +48,30 @@
       "date": "2026-12-09",
       "tag": "mars",
       "summary": "In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was investigating Arathusa as a part of its exploration of the wider “Lac de Charmes” region. Using its…"
+    },
+    {
+      "title": "Mars was habitable multiple times in its history. Could life still be there?",
+      "url": "https://www.space.com/astronomy/mars/mars-was-habitable-multiple-times-in-its-history-could-life-still-be-there",
+      "source": "Space.com",
+      "date": "2026-12-08",
+      "tag": "mars",
+      "summary": "Mars has had plentiful opportunities for life to arise over the Red Planet’s long history, but while those opportunities have grown more infrequent, some could still exist, a new review into Mars’ habitability has concluded."
+    },
+    {
+      "title": "SpaceX gets fired up for its next Starship launch with full duration upper stage engine test (video)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
+      "source": "Space.com",
+      "date": "2026-12-08",
+      "tag": "tech",
+      "summary": "SpaceX ignited all six engines on the Starship upper stage that will fly the giant rocket's next test mission, which could launch before Christmas."
+    },
+    {
+      "title": "Tianwen-2 has collected a sample from the asteroid Kamo'oalewa",
+      "url": "https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa",
+      "source": "The Planetary Society",
+      "date": "2026-12-08",
+      "tag": "mars",
+      "summary": "China's Tianwen-2 mission to return samples from the near-Earth asteroid Kamo'oalewa has successfully collected its first material."
     },
     {
       "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
@@ -40,30 +104,6 @@
       "date": "2026-12-08",
       "tag": "mars",
       "summary": "NASA’s Perseverance Mars rover captured this close-up view of a rock target nicknamed “Mafotini” on Oct. 4, 2026, the 1,999th Martian day, or sol, of the mission. The image was taken by the WATSON (Wide Angle Topographic Sensor for…"
-    },
-    {
-      "title": "Mars was habitable multiple times in its history. Could life still be there?",
-      "url": "https://www.space.com/astronomy/mars/mars-was-habitable-multiple-times-in-its-history-could-life-still-be-there",
-      "source": "Space.com",
-      "date": "2026-12-08",
-      "tag": "mars",
-      "summary": "Mars has had plentiful opportunities for life to arise over the Red Planet’s long history, but while those opportunities have grown more infrequent, some could still exist, a new review into Mars’ habitability has concluded."
-    },
-    {
-      "title": "SpaceX gets fired up for its next Starship launch with full duration upper stage engine test (video)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
-      "source": "Space.com",
-      "date": "2026-12-08",
-      "tag": "tech",
-      "summary": "SpaceX ignited all six engines on the Starship upper stage that will fly the giant rocket's next test mission, which could launch before Christmas."
-    },
-    {
-      "title": "Tianwen-2 has collected a sample from the asteroid Kamo'oalewa",
-      "url": "https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa",
-      "source": "The Planetary Society",
-      "date": "2026-12-08",
-      "tag": "mars",
-      "summary": "China's Tianwen-2 mission to return samples from the near-Earth asteroid Kamo'oalewa has successfully collected its first material."
     },
     {
       "title": "Private Blue Ghost moon lander passes critical review ahead of 2029 launch to the lunar south pole",
