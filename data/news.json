@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-11T07:38:51.503Z",
+  "updated": "2026-12-12T07:22:12.661Z",
   "items": [
+    {
+      "title": "Aircraft Translations",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-translations/",
+      "source": "NASA",
+      "date": "2026-12-11",
+      "tag": "moon",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Translations Object We live in world that is defined by three spatial dimensions and one time dimension. Objects can move within this domain in two ways. An object can translate, or change location…"
+    },
+    {
+      "title": "A huge week for space",
+      "url": "https://www.planetary.org/the-downlink/a-huge-week-for-space",
+      "source": "The Planetary Society",
+      "date": "2026-12-11",
+      "tag": "mars",
+      "summary": "Roman’s first images, a NASA Authorization Act, the end of Mars Odyssey, and Tianwen-2 samples a quasi-moon."
+    },
+    {
+      "title": "10,000 Starship launches per year? Audacious cadence won't affect air travel, SpaceX says",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/10-000-starship-launches-per-year-audacious-cadence-wont-affect-air-travel-spacex-says",
+      "source": "Space.com",
+      "date": "2026-12-10",
+      "tag": "tech",
+      "summary": "SpaceX wants to start launching its Starship megarocket more than 10,000 times per year by 2030, a bold cadence that the company says won't interfere with air travel."
+    },
     {
       "title": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
       "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
@@ -16,22 +40,6 @@
       "date": "2026-12-10",
       "tag": "tech",
       "summary": "A spacesuit replica is seen at Italian Space Day at the Embassy of Italy in Washington, Tuesday, Dec. 8, 2026. NASA Administrator Jared Isaacman and Ambassador and Special Commissioner Mario Cospito of the Italian Space Agency signed an…"
-    },
-    {
-      "title": "10,000 Starship launches per year? Audacious cadence won't affect air travel, SpaceX says",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/10-000-starship-launches-per-year-audacious-cadence-wont-affect-air-travel-spacex-says",
-      "source": "Space.com",
-      "date": "2026-12-10",
-      "tag": "tech",
-      "summary": "SpaceX wants to start launching its Starship megarocket more than 10,000 times per year by 2030, a bold cadence that the company says won't interfere with air travel."
-    },
-    {
-      "title": "NASA Awards Moon Base Transportation Engineering Support Contract",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
-      "source": "NASA",
-      "date": "2026-12-09",
-      "tag": "moon",
-      "summary": "NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency’s Kennedy Space Center in Florida. The office works with commercial providers to deliver the…"
     },
     {
       "title": "NASA taps Italian Space Agency to build Moon Base habitat module",
@@ -56,6 +64,14 @@
       "date": "2026-12-09",
       "tag": "mars",
       "summary": "After more than 25 years in orbit around the Red Planet, NASA's Mars Odyssey orbiter has officially ended its mission due to hardware malfunctions."
+    },
+    {
+      "title": "NASA Awards Moon Base Transportation Engineering Support Contract",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
+      "source": "NASA",
+      "date": "2026-12-09",
+      "tag": "moon",
+      "summary": "NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency’s Kennedy Space Center in Florida. The office works with commercial providers to deliver the…"
     },
     {
       "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
