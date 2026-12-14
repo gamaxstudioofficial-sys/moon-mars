@@ -1,13 +1,37 @@
 {
-  "updated": "2026-12-13T07:50:47.024Z",
+  "updated": "2026-12-14T08:06:50.766Z",
   "items": [
     {
-      "title": "Aircraft Translations",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-translations/",
+      "title": "SpaceX’s Starship Super Heavy booster arrives in Florida for pre-launch testing",
+      "url": "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/",
+      "source": "Spaceflight Now",
+      "date": "2026-12-14",
+      "tag": "tech",
+      "summary": "SpaceX crews transported the Starship Super Heavy booster targeted for a Florida launch in early 2027 to the company's new Gigabay facility at Kennedy Space Center Sunday morning after rolling the more than 200-foot-tall partially…"
+    },
+    {
+      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+      "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
       "source": "NASA",
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "tag": "moon",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Translations Object We live in world that is defined by three spatial dimensions and one time dimension. Objects can move within this domain in two ways. An object can translate, or change location…"
+      "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature…"
+    },
+    {
+      "title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy",
+      "url": "https://spaceflightnow.com/2026/12/13/watch-live-first-starship-booster-bound-for-a-florida-launch-rolls-off-at-kennedy/",
+      "source": "Spaceflight Now",
+      "date": "2026-12-13",
+      "tag": "tech",
+      "summary": "SpaceX crews on Sunday morning were readying the first Super Heavy booster bound for a Florida launch to roll off its transport barge at Kennedy Space Center for the move to the company's new Gigabay processing building."
+    },
+    {
+      "title": "'Mars Attacks!' at 30: Why Tim Burton's box-office bomb is actually a blast",
+      "url": "https://www.space.com/entertainment/space-movies-shows/mars-attacks-at-30-why-tim-burtons-box-office-bomb-is-actually-a-blast",
+      "source": "Space.com",
+      "date": "2026-12-13",
+      "tag": "mars",
+      "summary": "An A-list cast, cutting-edge effects, and the end of the world as we know it? What could possibly go wrong?"
     },
     {
       "title": "A huge week for space",
@@ -16,6 +40,14 @@
       "date": "2026-12-11",
       "tag": "mars",
       "summary": "Roman’s first images, a NASA Authorization Act, the end of Mars Odyssey, and Tianwen-2 samples a quasi-moon."
+    },
+    {
+      "title": "Aircraft Translations",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-translations/",
+      "source": "NASA",
+      "date": "2026-12-11",
+      "tag": "moon",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Translations Object We live in world that is defined by three spatial dimensions and one time dimension. Objects can move within this domain in two ways. An object can translate, or change location…"
     },
     {
       "title": "10,000 Starship launches per year? Audacious cadence won't affect air travel, SpaceX says",
@@ -98,20 +130,20 @@
       "summary": "Mars has had plentiful opportunities for life to arise over the Red Planet’s long history, but while those opportunities have grown more infrequent, some could still exist, a new review into Mars’ habitability has concluded."
     },
     {
-      "title": "SpaceX gets fired up for its next Starship launch with full duration upper stage engine test (video)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
-      "source": "Space.com",
-      "date": "2026-12-08",
-      "tag": "tech",
-      "summary": "SpaceX ignited all six engines on the Starship upper stage that will fly the giant rocket's next test mission, which could launch before Christmas."
-    },
-    {
       "title": "Tianwen-2 has collected a sample from the asteroid Kamo'oalewa",
       "url": "https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa",
       "source": "The Planetary Society",
       "date": "2026-12-08",
       "tag": "mars",
       "summary": "China's Tianwen-2 mission to return samples from the near-Earth asteroid Kamo'oalewa has successfully collected its first material."
+    },
+    {
+      "title": "SpaceX gets fired up for its next Starship launch with full duration upper stage engine test (video)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
+      "source": "Space.com",
+      "date": "2026-12-08",
+      "tag": "tech",
+      "summary": "SpaceX ignited all six engines on the Starship upper stage that will fly the giant rocket's next test mission, which could launch before Christmas."
     },
     {
       "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
@@ -240,14 +272,6 @@
       "date": "2026-10-28",
       "tag": "mars",
       "summary": "The Perseverance rover's \"Singita\" sample may be more than 3.9 billion years old."
-    },
-    {
-      "title": "Mars moon mission set to launch with tech funded by Planetary Society on board",
-      "url": "https://www.planetary.org/articles/mars-moon-mission-set-to-launch-with-tech-funded-by-planetary-society-onboard",
-      "source": "The Planetary Society",
-      "date": "2026-10-14",
-      "tag": "mars",
-      "summary": "The first mission to land on a moon of Mars could launch as soon as Oct. 19, carrying with it a sample collection instrument that The Planetary Society helped develop."
     }
   ]
 }
