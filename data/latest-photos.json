@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-14T08:06:53.239Z",
+  "updated": "2026-12-15T07:44:34.684Z",
   "items": [
+    {
+      "tag": "mars",
+      "title": "Perseverance, сол 2068: Navcam",
+      "text": "Сырой кадр с марсохода, без обработки и цветокоррекции.",
+      "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02068/ids/edr/browse/ncam/NLF_2068_0850538164_101ECM_N0930254NCAM00709_01_095J01_1200.jpg",
+      "thumb": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02068/ids/edr/browse/ncam/NLF_2068_0850538164_101ECM_N0930254NCAM00709_01_095J01_800.jpg",
+      "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NLF_2068_0850538164_101ECM_N0930254NCAM00709_01_095J",
+      "credit": "NASA/JPL-Caltech",
+      "date": "2026-12-14"
+    },
     {
       "tag": "mars",
       "title": "Perseverance, сол 2066: Mastcam-Z",
@@ -30,16 +40,6 @@
       "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NLF_2063_0850083151_632ECM_N0930254NCAM00709_08_090J",
       "credit": "NASA/JPL-Caltech",
       "date": "2026-12-09"
-    },
-    {
-      "tag": "mars",
-      "title": "Perseverance, сол 2062: Navcam",
-      "text": "Сырой кадр с марсохода, без обработки и цветокоррекции.",
-      "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02062/ids/edr/browse/ncam/NLF_2062_0849996795_778EBY_N0930226SCAM04062_00_0LLJ01_1200.jpg",
-      "thumb": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02062/ids/edr/browse/ncam/NLF_2062_0849996795_778EBY_N0930226SCAM04062_00_0LLJ01_800.jpg",
-      "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NLF_2062_0849996795_778EBY_N0930226SCAM04062_00_0LLJ",
-      "credit": "NASA/JPL-Caltech",
-      "date": "2026-12-08"
     },
     {
       "tag": "moon",

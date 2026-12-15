@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-14T08:06:50.766Z",
+  "updated": "2026-12-15T07:44:32.265Z",
   "items": [
+    {
+      "title": "NASA Data to Discovery Challenge",
+      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+      "source": "NASA",
+      "date": "2026-12-14",
+      "tag": "moon",
+      "summary": "The NASA Data to Discovery Challenge invites researchers to mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars…"
+    },
     {
       "title": "SpaceX’s Starship Super Heavy booster arrives in Florida for pre-launch testing",
       "url": "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/",
@@ -8,6 +16,30 @@
       "date": "2026-12-14",
       "tag": "tech",
       "summary": "SpaceX crews transported the Starship Super Heavy booster targeted for a Florida launch in early 2027 to the company's new Gigabay facility at Kennedy Space Center Sunday morning after rolling the more than 200-foot-tall partially…"
+    },
+    {
+      "title": "SpaceX fires up Super Heavy, welcomes different Starship booster to Florida for 1st Space Coast launch (video, photos)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-fires-up-super-heavy-welcomes-different-starship-booster-to-florida-for-1st-space-coast-launch-video-photos",
+      "source": "Space.com",
+      "date": "2026-12-14",
+      "tag": "tech",
+      "summary": "SpaceX test-fired its Super Heavy booster ahead of the next Starship test flight, which could occur as soon as Dec. 20. The company is also gearing up for the first Starship launch from Florida."
+    },
+    {
+      "title": "Sprawling panorama reveals Curiosity's big year on Mars | Space photo of the day for Dec. 14, 2026",
+      "url": "https://www.space.com/space-exploration/mars-rovers/sprawling-panorama-reveals-curiositys-big-year-on-mars-space-photo-of-the-day-for-dec-14-2026",
+      "source": "Space.com",
+      "date": "2026-12-14",
+      "tag": "mars",
+      "summary": "A panorama of Mars' \"Mishe Mokwa\" captured by NASA's Curiosity rover."
+    },
+    {
+      "title": "What causes the mysterious flashes of light seen in the moon's Aristarchus crater?",
+      "url": "https://www.space.com/astronomy/moon/what-causes-the-mysterious-flashes-of-light-seen-in-the-moons-aristarchus-crater",
+      "source": "Space.com",
+      "date": "2026-12-14",
+      "tag": "moon",
+      "summary": "For centuries, observers have seen unusual brightness or flashes within the heart of the moon's Aristarchus crater. What might be the cause?"
     },
     {
       "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
@@ -122,20 +154,20 @@
       "summary": "In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was investigating Arathusa as a part of its exploration of the wider “Lac de Charmes” region. Using its…"
     },
     {
-      "title": "Mars was habitable multiple times in its history. Could life still be there?",
-      "url": "https://www.space.com/astronomy/mars/mars-was-habitable-multiple-times-in-its-history-could-life-still-be-there",
-      "source": "Space.com",
-      "date": "2026-12-08",
-      "tag": "mars",
-      "summary": "Mars has had plentiful opportunities for life to arise over the Red Planet’s long history, but while those opportunities have grown more infrequent, some could still exist, a new review into Mars’ habitability has concluded."
-    },
-    {
       "title": "Tianwen-2 has collected a sample from the asteroid Kamo'oalewa",
       "url": "https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa",
       "source": "The Planetary Society",
       "date": "2026-12-08",
       "tag": "mars",
       "summary": "China's Tianwen-2 mission to return samples from the near-Earth asteroid Kamo'oalewa has successfully collected its first material."
+    },
+    {
+      "title": "Mars was habitable multiple times in its history. Could life still be there?",
+      "url": "https://www.space.com/astronomy/mars/mars-was-habitable-multiple-times-in-its-history-could-life-still-be-there",
+      "source": "Space.com",
+      "date": "2026-12-08",
+      "tag": "mars",
+      "summary": "Mars has had plentiful opportunities for life to arise over the Red Planet’s long history, but while those opportunities have grown more infrequent, some could still exist, a new review into Mars’ habitability has concluded."
     },
     {
       "title": "SpaceX gets fired up for its next Starship launch with full duration upper stage engine test (video)",
