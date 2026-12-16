@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T07:44:48.359Z",
+  "updated": "2026-12-16T06:47:24.319Z",
   "source": {
     "title": "The Space Devs, Launch Library 2",
     "url": "https://thespacedevs.com/llapi"
@@ -14,7 +14,7 @@
       "place": "SpaceX Starbase, TX, USA",
       "net": "2026-12-20T21:00:00Z",
       "precision": "Minute",
-      "status": "TBC",
+      "status": "Go",
       "desc": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to…",
       "url": "https://spacelaunchnow.me/launch/starship-starlink-group-31-3-starship-flight-16/"
     },

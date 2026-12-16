@@ -1,13 +1,21 @@
 {
-  "updated": "2026-12-15T07:44:32.265Z",
+  "updated": "2026-12-16T06:47:07.094Z",
   "items": [
     {
-      "title": "NASA Data to Discovery Challenge",
-      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
-      "source": "NASA",
-      "date": "2026-12-14",
+      "title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life",
+      "url": "https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life",
+      "source": "Space.com",
+      "date": "2026-12-15",
+      "tag": "mars",
+      "summary": "Life on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions."
+    },
+    {
+      "title": "Kazakhstan, home of Baikonur Cosmodrome, signs US-led Artemis Accords for moon exploration",
+      "url": "https://www.space.com/space-exploration/artemis/kazakhstan-home-of-baikonur-cosmodrome-signs-us-led-artemis-accords-for-moon-exploration",
+      "source": "Space.com",
+      "date": "2026-12-15",
       "tag": "moon",
-      "summary": "The NASA Data to Discovery Challenge invites researchers to mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars…"
+      "summary": "Kazakhstan, which has a strong, decades-long connection to the Russian space program, just signed on to the U.S.-led Artemis Accords."
     },
     {
       "title": "SpaceX’s Starship Super Heavy booster arrives in Florida for pre-launch testing",
@@ -42,12 +50,12 @@
       "summary": "For centuries, observers have seen unusual brightness or flashes within the heart of the moon's Aristarchus crater. What might be the cause?"
     },
     {
-      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
-      "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+      "title": "NASA Data to Discovery Challenge",
+      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
       "source": "NASA",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "tag": "moon",
-      "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature…"
+      "summary": "The NASA Data to Discovery Challenge invites researchers to mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars…"
     },
     {
       "title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy",
@@ -64,6 +72,14 @@
       "date": "2026-12-13",
       "tag": "mars",
       "summary": "An A-list cast, cutting-edge effects, and the end of the world as we know it? What could possibly go wrong?"
+    },
+    {
+      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+      "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+      "source": "NASA",
+      "date": "2026-12-13",
+      "tag": "moon",
+      "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature…"
     },
     {
       "title": "A huge week for space",
